@@ -134,6 +134,7 @@ table.log tfoot td{border:0;color:var(--gold2);font-size:15.5px;padding-top:10px
 .kchip.done{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.35);opacity:.6}
 .kchip.done small{text-decoration:line-through}
 .lb td.c-name{font-size:15px}.hcard{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line2);border-radius:18px;padding:12px 14px;margin-bottom:8px}.hcard-h{display:flex;align-items:center;gap:8px}.hcard-h b{flex:1;font-size:15px}.hrows{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.hrows span{background:var(--bg);border:1px solid var(--line2);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}.hrows span.w{border-color:var(--gold);color:var(--gold2)}.rules h4{margin:16px 0 6px;color:var(--gold2);font-size:16px}.rules ul{margin:0;padding-inline-start:20px;line-height:1.9;font-weight:600;font-size:14.5px}
+.deal{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:0 0 6px}.deal .dt{flex:1;line-height:1.5;font-weight:700;font-size:14.5px}.deal .dt b{color:var(--gold2)}
 .bump{animation:bump .65s ease}
 @keyframes bump{35%{transform:scale(1.25);text-shadow:0 0 18px currentColor}}
 .pop .rank,.pop .crown{animation:crown .9s ease}
@@ -278,9 +279,9 @@ const KEY={hand:'deeb.hand.v1',trix:'deeb.trix.v1',tarneeb:'deeb.tarneeb.v1',ui:
 const store={get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 const NAMES=['عبد الرحمن (الديب)','مكرم','أحمد','محمد'];
 const DEF={
-  hand:()=>({players:NAMES.map(n=>({id:uid(),name:n,start:0})),rounds:[],cap:0,capAction:'eliminate',variant:'saudi',maxRounds:5,jv:1}),
+  hand:()=>({players:NAMES.map(n=>({id:uid(),name:n,start:0})),rounds:[],cap:0,capAction:'eliminate',variant:'saudi',maxRounds:5,jv:1,cv:{A:11,F:10,J:15},dealer:0}),
   trix:()=>{const players=NAMES.map(n=>({id:uid(),name:n}));return {mode:'solo',players,teams:[[players[0].id,players[1].id],[players[2].id,players[3].id]],teamNames:['الفريق الأول','الفريق الثاني'],rounds:[],qBonus:25,kBonus:75}},
-  tarneeb:()=>({teams:[{name:'الفريق الأول',players:[NAMES[0],NAMES[1]]},{name:'الفريق الثاني',players:[NAMES[2],NAMES[3]]}],rounds:[],target:41,oppTakes:false,kaboot:'jw',kbv:2,allowDbl:false})
+  tarneeb:()=>({teams:[{name:'الفريق الأول',players:[NAMES[0],NAMES[1]]},{name:'الفريق الثاني',players:[NAMES[2],NAMES[3]]}],rounds:[],target:41,oppTakes:false,kaboot:'jw',kbv:2,allowDbl:false,dealer:0})
 };
 const G={};
 for(const g of ['hand','trix','tarneeb']){const s=store.get(KEY[g]);G[g]=s?Object.assign(DEF[g](),s):DEF[g]()}
@@ -348,6 +349,7 @@ function renderHand(){
   const leaders=H.leaders();const tr=track('hand',T,leaders,id=>g.players.find(p=>p.id===id).name);
   const sorted=[...g.players].sort((a,b)=>(H.isOut(a)-H.isOut(b))||(T[a.id]-T[b.id]));
   const sa=g.variant!=='normal';let h=`<div class="stats">${stat(sa?{saudi:'هند سعودي',jhand:'هند جواكر',normal:'هند حر'}[g.variant]+' · الجولة':'الجولات',sa&&g.maxRounds?g.rounds.length+'/'+g.maxRounds:g.rounds.length)}${stat('سقف الخسارة',g.cap||'مفتوح')}${stat('في اللعب',H.active().length+'/'+g.players.length)}</div>`;
+  h+=dealBanner('hand');
   h+=`<div class="sec-title"><span>الترتيب</span><span class="muted">الأقل نقاطاً يتصدّر · اضغط الاسم لتعديله</span></div>`;
   h+=sorted.map((p,i)=>{const t=T[p.id],out=H.isOut(p),over=H.over(p),lead=leaders.includes(p.id);const pct=g.cap?Math.max(0,Math.min(100,t/g.cap*100)):0;const col=pct<50?'var(--green)':pct<80?'var(--gold)':'var(--red)';
     const info=g.cap?`<div class="bar"><i style="width:${pct}%;background:${col}"></i></div><div class="muted">${out?'خرج من اللعبة':over?'⚠️ تجاوز السقف':(g.cap-t?`باقي ${g.cap-t} للسقف`:'⚠️ على السقف بالضبط')}${p.start?` · دخل بـ ${p.start}`:''}</div>`:`<div class="muted">${p.start?`دخل بـ ${p.start}`:'سقف مفتوح'}</div>`;
@@ -368,14 +370,15 @@ function handRoundSheet(editId){
   if(!ps.length)return toast('لا يوجد لاعبون في اللعب — صفّر اللعبة','warn');
   const saudi=r?!!r.m:g.variant!=='normal',hv=r&&r.m?(r.m.v||'saudi'):(g.variant==='normal'?'saudi':g.variant);
   const d={},st={},c={};ps.forEach(p=>{d[p.id]=r?(r.s[p.id]||0):0;st[p.id]=r&&r.m?(r.m.st[p.id]||'down'):'down';c[p.id]=r&&r.m?(r.m.c[p.id]||0):0});
-  const ctx={g:'hand',r,d,st,c,ps,saudi,v:hv,hand:!!(r&&r.m&&r.m.hand),sel:ps[0].id,
+  const ctx={g:'hand',r,d,st,c,ps,saudi,v:hv,stk:{},hand:!!(r&&r.m&&r.m.hand),sel:ps[0].id,
     body(){const sel=ps.find(p=>p.id===ctx.sel),m=ctx.hand?2:1;
       const rows=`<div class="plist">${ps.map(p=>{const v=handVal(ctx,p.id);return `<button class="prow ${p.id===ctx.sel?'on':''}" data-a="hSel" data-id="${p.id}"><span class="nm">${esc(p.name)}<small class="muted">${saudi?STL[st[p.id]]+(st[p.id]==='down'?` · أوراق ${c[p.id]}`:'')+' · ':''}المجموع ${H.total(p)}</small></span><b class="val ${hcls(v)}" id="hv_${p.id}">${sgn(v)}</b></button>`}).join('')}</div>`;
       if(saudi){const dn=st[ctx.sel]==='down';
         return `${ctx.hand?`<div class="alert warn" style="margin:0 0 10px">✋ جولة هند — ${ctx.v==='jhand'?'المخلّص −60 وأوراق الباقين ×2':'كل النقاط ×2'}</div>`:''}${rows}
         <div class="pad"><div class="padhead" style="grid-template-columns:minmax(0,1fr) 110px 58px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">لـ <b class="gold">${esc(short(sel.name))}</b></span><input class="field num" id="hInp" data-in="hCards" inputmode="numeric" autocomplete="off" value="${c[ctx.sel]}" aria-label="مجموع الأوراق في اليد" onfocus="this.select()" ${dn?'':'disabled'}><button class="chip" data-a="hClr">مسح</button></div>
         <div class="grp-l">حالة اللاعب</div><div class="g4"><button class="chip tall ${st[ctx.sel]==='out'&&!ctx.hand?'on':''}" data-a="hSt" data-v="out">🏁 خلّص<small dir="ltr">-30</small></button><button class="chip tall ${st[ctx.sel]==='out'&&ctx.hand?'on':''}" data-a="hSt" data-v="hand">✋ هند<small dir="ltr">-60</small></button><button class="chip tall ${dn?'on':''}" data-a="hSt" data-v="down">✅ نزّل<small>أوراقه</small></button><button class="chip tall ${st[ctx.sel]==='none'?'on':''}" data-a="hSt" data-v="none">⛔ ما نزّل<small dir="ltr">+${100*(ctx.v==='jhand'?1:m)}</small></button></div>
-        <div class="grp-l">الأوراق الباقية في اليد (تُجمع${ctx.hand?' ثم ×2':''})</div><div class="g3">${[[11,'آس'],[15,'جوكر'],[5,''],[10,''],[25,''],[50,'']].map(([v,l])=>`<button class="qbtn" data-a="hCard" data-v="${v}" ${dn?'':'disabled'}><b>+${v}</b>${l?`<small>${l}</small>`:''}</button>`).join('')}</div>
+        <div class="grp-l">اضغط الأوراق الباقية في يده (تُجمع${ctx.hand?' ثم ×2':''})</div><div class="g7">${handCards().map(([l,v])=>`<button class="qbtn" data-a="hCard" data-v="${v}" data-l="${l}" ${dn?'':'disabled'}><b>${l}</b><small>${v}</small></button>`).join('')}</div>
+        ${dn?`<div class="erow mt"><button class="chip" style="flex:none;padding:0 14px" data-a="hCardUndo" ${(ctx.stk[ctx.sel]||[]).length?'':'disabled'}>↩ شيل آخر ورقة</button><span class="note" style="margin:0">${(ctx.stk[ctx.sel]||[]).length?'في اليد: '+ctx.stk[ctx.sel].map(x=>x[0]).join(' · '):'أو اكتب المجموع في الخانة فوق'}</span></div>`:''}
         ${dn?'':'<div class="note">أوراق اليد تُحسب فقط لمن نزّل ولم يخلّص.</div>'}</div>`}
       return `<div class="note" style="margin:0 2px 8px">اختر اللاعب، ثم استخدم الأزرار أو اكتب الرقم.</div>${rows}
       <div class="pad"><div class="padhead"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">لـ <b class="gold">${esc(short(sel.name))}</b></span><input class="field num" id="hInp" data-in="hInp" inputmode="numeric" autocomplete="off" value="${d[ctx.sel]}" aria-label="إدخال يدوي" onfocus="this.select()"><button class="chip" data-a="hSign" aria-label="عكس الإشارة">±</button><button class="chip" data-a="hClr">مسح</button></div>
@@ -390,6 +393,7 @@ function handSettings(){openSheet('إعدادات الهند',{onClose:render,bo
   ${g.variant!=='normal'?`<div class="grp-l">عدد الجولات</div><div class="g3">${[5,7,0].map(v=>`<button class="chip ${(g.maxRounds||0)===v?'on':''}" data-a="hsMax" data-v="${v}">${v?v+' جولات'+(v===5?' (جواكر)':''):'مفتوح'}</button>`).join('')}</div>`:''}
   <div class="grp-l">اللاعبون (${g.players.length}/${HMAX()}) — الأسماء والترتيب</div>${g.players.map((p,i)=>`<div class="erow"><span class="nb">${i+1}</span><input class="field" data-in="hsName" data-id="${p.id}" value="${esc(p.name)}" maxlength="24"><button class="mini" data-a="hsMove" data-i="${i}" data-d="-1" ${i?'':'disabled'} aria-label="أعلى">${ic('up',18)}</button><button class="mini" data-a="hsMove" data-i="${i}" data-d="1" ${i<g.players.length-1?'':'disabled'} aria-label="أسفل">${ic('down',18)}</button><button class="mini red" data-a="hsDel" data-id="${p.id}" ${g.players.length<=2?'disabled':''} aria-label="حذف">${ic('trash',17)}</button></div>`).join('')}
   <button class="btn block soft" data-a="handAdd" ${g.players.length>=HMAX()?'disabled':''}>${ic('userPlus',18)} إضافة لاعب</button>
+  ${g.variant!=='normal'?`<div class="grp-l">قيم الأوراق في اليد</div><div class="erow"><span class="lbl">الآس (A)</span><input class="field num sm" data-in="hsCv" data-k="A" inputmode="numeric" value="${handCV().A}" onfocus="this.select()"></div><div class="erow"><span class="lbl">الصور (J / Q / K)</span><input class="field num sm" data-in="hsCv" data-k="F" inputmode="numeric" value="${handCV().F}" onfocus="this.select()"></div><div class="erow"><span class="lbl">الجوكر 🃏</span><input class="field num sm" data-in="hsCv" data-k="J" inputmode="numeric" value="${handCV().J}" onfocus="this.select()"></div><div class="note">الأرقام من 2 إلى 10 بقيمتها. الآس 11 والجوكر 15 من قانون جواكر، والصور 10 قيمة مقترحة — عدّلها حسب لعبكم.</div>`:''}
   <div class="grp-l">سقف الخسارة ${g.variant!=='normal'?'(جواكر: بدون سقف)':''}</div><div class="g5">${[300,500,700,1000,0].map(v=>`<button class="chip ${(g.cap||0)===v?'on':''}" data-a="hsCap" data-v="${v}">${v||'مفتوح'}</button>`).join('')}</div>
   ${g.cap?`<div class="grp-l">عند تجاوز السقف</div><div class="seg"><button class="chip ${g.capAction==='eliminate'?'on':''}" data-a="hsAct" data-v="eliminate">🚪 إقصاء تلقائي</button><button class="chip ${g.capAction==='warn'?'on':''}" data-a="hsAct" data-v="warn">⚠️ تنبيه فقط</button></div>`:''}
   <div class="danger-zone"><button class="btn danger block" data-a="resetGame" data-g="hand">${ic('reset',18)} تصفير لعبة الهند</button><div class="note">التصفير يحذف كل الجولات ويُبقي اللاعبين.</div></div>`}})}
@@ -430,7 +434,7 @@ function renderTrix(){
   const tm={...T};if(teams){tm.t0=TT[0];tm.t1=TT[1]}
   const tr=track('trix',tm,leaders,id=>/^t[01]$/.test(id)?g.teamNames[+id[1]]:TX.name(id));
   let h=`<div class="stats">${stat(g.type==='complex'?'كمبلكس':'تركس',teams?'شراكة':'فردي')}${stat('الطلبات',g.rounds.length+'/'+TX.ord().length*4)}${stat('الممالك المنتهية',g.players.filter(p=>TX.kDone(p.id)).length+'/4')}</div>`;
-  h+=cur?`<div class="kbanner"><div><span class="muted">المملكة الحالية</span><b>👑 مملكة ${esc(short(cur.name))}</b></div><div class="kprog">${TX.cnt(cur.id)}/${TX.ord().length}</div></div>`:`<div class="kbanner"><div><b>🎉 انتهت الممالك الأربع</b><span class="muted">صفّر اللعبة من الإعدادات لبدء سهرة جديدة</span></div></div>`;
+  h+=cur?`<div class="kbanner"><div><span class="muted">المملكة الحالية</span><b>👑 مملكة ${esc(short(cur.name))}</b><span class="muted">صاحب المملكة يختار الطلب ويبدأ</span></div><div class="kprog">${TX.cnt(cur.id)}/${TX.ord().length}</div></div>`:`<div class="kbanner"><div><b>🎉 انتهت الممالك الأربع</b><span class="muted">صفّر اللعبة من الإعدادات لبدء سهرة جديدة</span></div></div>`;
   if(teams)h+=`<div class="g2" style="margin:16px 0 10px">${[0,1].map(i=>{const lead=leaders.includes('t'+i);return `<div class="tcard ${lead?'lead':''} ${lead&&tr.pop?'pop':''}">${lead?'<span class="crown">👑</span>':''}<span class="tname" data-a="editName" data-g="trix" data-k="t:${i}">${esc(g.teamNames[i])}</span><div class="muted">${g.teams[i].map(id=>esc(short(TX.name(id)))).join(' + ')}</div><div class="tscore ${cls(TT[i])} ${tr.bump.has('t'+i)?'bump':''}">${TT[i]}</div></div>`}).join('')}</div>`;
   const rk=[...g.players].sort((a,b)=>T[b.id]-T[a.id]).map(p=>p.id);
   h+=`<div class="sec-title"><span>اللاعبون</span><span class="muted">اضغط الاسم لتعديله</span></div><div class="g2" style="margin-top:14px">${g.players.map((p,i)=>{const lead=leaders.includes(p.id);return `<div class="mcard ${lead?'lead':''} ${lead&&tr.pop?'pop':''}">${lead?'<span class="crown">👑</span>':''}<span class="pname" data-a="editName" data-g="trix" data-k="p:${i}">${esc(p.name)}</span><div class="mscore ${cls(T[p.id])} ${tr.bump.has(p.id)?'bump':''}">${T[p.id]}</div><span class="muted">${teams?esc(g.teamNames[TX.teamOf(p.id)]||''):'المركز '+(rk.indexOf(p.id)+1)}</span></div>`}).join('')}</div>`;
@@ -487,7 +491,7 @@ function tarCalc(d){const g=G.tarneeb;if(d.tricks==null)return null;const bt=d.b
 function renderTarneeb(){
   const g=G.tarneeb,t=TB.totals(),leaders=g.rounds.length&&t[0]!==t[1]?[t[0]>t[1]?'0':'1']:[];
   const tr=track('tarneeb',{0:t[0],1:t[1]},leaders,i=>g.teams[+i].name);
-  let h=`<div class="stats">${stat('الجولات',g.rounds.length)}${stat('سقف الفوز',g.target||'مفتوح')}${stat('الخصم عند النجاح',g.oppTakes?'يأخذ أكله':'صفر')}</div>`;
+  let h=`<div class="stats">${stat('الجولات',g.rounds.length)}${stat('سقف الفوز',g.target||'مفتوح')}${stat('الخصم عند النجاح',g.oppTakes?'يأخذ أكله':'صفر')}</div>`+dealBanner('tarneeb');
   h+=`<div class="g2" style="margin-top:20px">${[0,1].map(i=>{const pct=g.target?Math.max(0,Math.min(100,t[i]/g.target*100)):0,lead=leaders.includes(String(i));return `<div class="tcard big ${lead?'lead':''} ${lead&&tr.pop?'pop':''}">${lead?'<span class="crown">👑</span>':''}<span class="tname" data-a="editName" data-g="tarneeb" data-k="t:${i}">${esc(g.teams[i].name)}</span><div class="tplayers">${g.teams[i].players.map((n,j)=>`<span data-a="editName" data-g="tarneeb" data-k="p:${i}:${j}">${esc(n)}</span>`).join('')}</div><div class="tscore ${cls(t[i])} ${tr.bump.has(String(i))?'bump':''}">${t[i]}</div>${g.target?`<div class="bar"><i style="width:${pct}%;background:var(--gold)"></i></div><div class="muted">${t[i]>=g.target?'وصل للهدف':`باقي ${g.target-t[i]} للفوز`}</div>`:''}</div>`}).join('')}</div>`;
   if(!g.rounds.length)return h+emptyLog();
   h+=`<div class="sec-title"><span>سجل الجولات</span><span class="muted">${g.rounds.length} جولة</span></div><div class="card p0"><div class="tbl-wrap"><table class="log"><thead><tr><th>#</th><th>الطلب</th><th>أكل</th>${[0,1].map(i=>`<th>${esc(short(g.teams[i].name))}</th>`).join('')}<th></th></tr></thead><tbody>`;
@@ -534,36 +538,99 @@ function shareText(tab){
 }
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}}
 
+/* ---------- cards / dealer ---------- */
+function handCV(){return Object.assign({A:11,F:10,J:15},G.hand.cv||{})}
+function handCards(){const v=handCV();return [['A',v.A],...[2,3,4,5,6,7,8,9,10].map(n=>[String(n),n]),['J',v.F],['Q',v.F],['K',v.F],['🃏',v.J]]}
+function dealInfo(g){const s=G[g];
+  if(g==='hand'){const P=s.players,N=P.length;if(N<2)return null;let i=((s.dealer||0)+s.rounds.length)%N,k=0;while(H.isOut(P[i])&&k++<N)i=(i+1)%N;let j=(i+1)%N;k=0;while((H.isOut(P[j])||j===i)&&k++<N)j=(j+1)%N;return {d:P[i].name,f:P[j].name,note:'15 ورقة ويبدأ بالرمي'}}
+  if(g==='tarneeb'){const T=s.teams,seats=[T[0].players[0],T[1].players[0],T[0].players[1],T[1].players[1]],i=((s.dealer||0)+s.rounds.length)%4;return {d:seats[i],f:seats[(i+1)%4],note:'يبدأ الطلب'}}
+  return null}
+function dealBanner(g){const x=dealInfo(g);if(!x)return '';return `<div class="deal"><span style="font-size:24px">🎴</span><div class="dt">الموزّع: <b>${esc(short(x.d))}</b><br>▶ ${esc(short(x.f))} <span class="muted">— ${x.note}</span></div><button class="chip sm" style="padding:0 12px" data-a="dealNext" data-g="${g}">تغيير</button></div><div class="note" style="margin:0 4px 10px">الدور يتنقّل تلقائياً كل جولة بترتيب الجلوس${g==='hand'?' (ترتيب اللاعبين في الإعدادات)':' (لاعب من كل فريق بالتناوب)'}.</div>`}
+/* ---------- score image ---------- */
+function imgRows(tab){
+  if(tab==='hand'){const g=G.hand,ld=H.leaders(),ps=[...g.players].sort((a,b)=>(H.isOut(a)-H.isOut(b))||(H.total(a)-H.total(b)));return {title:'🃏 الهند',sub:`بعد ${g.rounds.length} جولة`,rows:ps.map((p,i)=>({n:p.name,v:H.total(p),c:ld.includes(p.id),r:i+1,dim:H.isOut(p),tag:H.isOut(p)?'خرج':''}))}}
+  if(tab==='trix'){const g=G.trix,T=TX.totals(),TT=TX.teamTotals(T),teams=g.mode==='teams',ps=[...g.players].sort((a,b)=>T[b.id]-T[a.id]),m=Math.max(...Object.values(T)),mt=Math.max(...TT);const rows=[];
+    if(teams)[0,1].map(i=>({i,v:TT[i]})).sort((a,b)=>b.v-a.v).forEach((x,k)=>rows.push({n:g.teamNames[x.i],tag:g.teams[x.i].map(id=>short(TX.name(id))).join(' + '),v:x.v,c:g.rounds.length&&x.v===mt,r:k+1,big:true}));
+    ps.forEach((p,i)=>rows.push({n:p.name,v:T[p.id],c:!teams&&g.rounds.length&&T[p.id]===m,r:i+1}));return {title:'👑 '+(g.type==='complex'?'الكمبلكس':'التركس'),sub:`${teams?'شراكة':'فردي'} · ${g.rounds.length} طلب`,rows}}
+  if(tab==='tarneeb'){const g=G.tarneeb,t=TB.totals();return {title:'♠️ الطرنيب',sub:`بعد ${g.rounds.length} جولة · الهدف ${g.target||'مفتوح'}`,rows:[0,1].map(i=>({i,v:t[i]})).sort((a,b)=>b.v-a.v).map((x,k)=>({n:g.teams[x.i].name,tag:g.teams[x.i].players.map(short).join(' + '),v:x.v,c:g.rounds.length&&t[x.i]>t[1-x.i],r:k+1,big:true}))}}
+  const st=playerStats();return {title:'🏆 أبطال المجلس',sub:`${hlist().length} لعبة مسجلة`,rows:st.slice(0,10).map((x,i)=>({n:x.n,v:x.w,c:i===0&&x.w>0,r:i+1,tag:`لعب ${x.p} · ${x.pct}%`,unit:'فوز'}))}}
+async function makeImage(tab){try{await document.fonts.ready}catch(e){}
+  const d=imgRows(tab),W=1080,RH=118,top=360,H=top+d.rows.length*RH+150,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const F=(w,s)=>`${w} ${s}px Cairo, Tahoma, sans-serif`;
+  let gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1a2342');gr.addColorStop(.45,'#0B0F19');gr.addColorStop(1,'#0B0F19');x.fillStyle=gr;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(212,175,55,.55)';x.lineWidth=4;x.strokeRect(24,24,W-48,H-48);
+  // logo
+  x.save();x.translate(W/2,110);x.beginPath();x.arc(0,0,62,0,Math.PI*2);x.fillStyle='#121a2e';x.fill();x.strokeStyle='#D4AF37';x.lineWidth=4;x.stroke();x.scale(1.6,1.6);x.translate(-32,-32);
+  const poly=(pts,c)=>{x.beginPath();pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fillStyle=c;x.fill()};
+  poly([[14,12],[25,23],[32,20],[39,23],[50,12],[49,32],[43,42],[35,51],[32,54],[29,51],[21,42],[15,32]],'#D4AF37');[[[20,31],[28,33.5],[25.5,36.5]],[[44,31],[36,33.5],[38.5,36.5]],[[28.5,45],[35.5,45],[32,49]]].forEach(t=>poly(t,'#0B0F19'));x.restore();
+  x.direction='rtl';x.textAlign='center';x.fillStyle='#F2D982';x.font=F(900,54);x.fillText('مجلس الورق | الديب',W/2,236);
+  x.fillStyle='#EEEBE3';x.font=F(800,40);x.fillText(d.title,W/2,296);x.fillStyle='#8E97AB';x.font=F(600,28);x.fillText(d.sub+' · '+new Date().toLocaleDateString('ar-u-nu-latn',{weekday:'long',day:'numeric',month:'long'}),W/2,338);
+  d.rows.forEach((r,i)=>{const y=top+i*RH+14;x.globalAlpha=r.dim?.45:1;
+    x.fillStyle=r.c?'rgba(212,175,55,.16)':'rgba(255,255,255,.04)';x.strokeStyle=r.c?'rgba(212,175,55,.8)':'rgba(255,255,255,.08)';x.lineWidth=3;x.beginPath();x.roundRect?x.roundRect(60,y,W-120,RH-18,26):x.rect(60,y,W-120,RH-18);x.fill();x.stroke();
+    const cy=y+(RH-18)/2;x.direction='rtl';x.textAlign='center';x.font=F(900,40);x.fillStyle=r.c?'#F2D982':'#8E97AB';x.fillText(r.c?'👑':String(r.r),W-120,cy+14);
+    x.textAlign='right';x.fillStyle='#EEEBE3';x.font=F(800,r.big?42:38);x.fillText(String(r.n).slice(0,28),W-180,r.tag?cy-2:cy+13);
+    if(r.tag){x.fillStyle='#8E97AB';x.font=F(600,26);x.fillText(r.tag,W-180,cy+34)}
+    x.direction='ltr';x.textAlign='left';x.font=F(900,52);const neg=tab==='hand'?r.v<0:r.v>=0;x.fillStyle=r.unit?'#F2D982':r.v===0?'#8E97AB':(neg?'#10B981':'#EF4444');x.fillText(String(r.v)+(r.unit?' '+r.unit:''),100,cy+18);x.globalAlpha=1});
+  x.direction='rtl';x.textAlign='center';x.fillStyle='#8E97AB';x.font=F(600,26);x.fillText('🐺 سُجّلت بتطبيق مجلس الورق',W/2,H-62);
+  return cv}
+const IMG={cv:null,url:''};
+async function shareSheet(){const tab=UI.tab;let ok=true;try{IMG.cv=await makeImage(tab);IMG.url=IMG.cv.toDataURL('image/png')}catch(e){ok=false}
+  openSheet('📤 مشاركة النتيجة',{body:()=>`<button class="btn block soft" data-a="shareTextNow">📋 نسخ النص للواتساب</button><div class="grp-l">📸 صورة النتيجة</div>${ok?`<img src="${IMG.url}" alt="صورة النتيجة" style="width:100%;border-radius:16px;border:1px solid var(--line);display:block"><div class="g2 mt"><button class="btn gold" data-a="imgShare">📤 مشاركة</button><button class="btn soft" data-a="imgSave">💾 حفظ الصورة</button></div><div class="note">إذا ما اشتغل الزر: اضغط مطوّلاً على الصورة واختر حفظ أو مشاركة.</div>`:'<div class="alert bad">تعذّر تجهيز الصورة على هذا الجهاز.</div>'}`})}
+function imgBlob(){return new Promise(r=>IMG.cv.toBlob(b=>r(b),'image/png'))}
+const fname=()=>'majlis-'+UI.tab+'-'+new Date().toISOString().slice(0,10)+'.png';
+async function saveFile(filename,data,mime){
+  try{if(window.claude&&typeof window.claude.use==='function'){const dl=await window.claude.use('downloads');if(dl){await dl.save({filename,data});return 'ok'}}}catch(e){if(e&&e.code==='declined')return 'declined'}
+  try{const b=data instanceof Blob?data:new Blob([data],{type:mime||'application/octet-stream'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return 'ok'}catch(e){return 'fail'}}
+/* ---------- player stats ---------- */
+function recPlayers(r){if(r.players)return r.players;const s=new Set();(r.rows||[]).forEach(x=>{if(!/\(/.test(x.n))s.add(x.n)});(r.winners||[]).forEach(n=>s.add(n));return [...s]}
+function playerStats(){const L=[...hlist()].sort((a,b)=>(+a.at||0)-(+b.at||0)),S={};
+  L.forEach(r=>{const win=new Set((r.winners||[r.winner]).map(short));recPlayers(r).forEach(n0=>{const n=short(n0);const o=S[n]=S[n]||{n,p:0,w:0,g:{hand:0,trix:0,tarneeb:0},cur:0,best:0,out:0,hd:0,none:0};o.p++;if(win.has(n)){o.w++;if(o.g[r.game]!=null)o.g[r.game]++;o.cur++;o.best=Math.max(o.best,o.cur)}else o.cur=0});
+    if(r.hx)for(const n0 in r.hx){const n=short(n0),o=S[n];if(!o)continue;o.out+=r.hx[n0].out||0;o.hd+=r.hx[n0].hand||0;o.none+=r.hx[n0].none||0}});
+  return Object.values(S).map(o=>Object.assign(o,{pct:o.p?Math.round(o.w/o.p*100):0})).sort((a,b)=>b.w-a.w||b.pct-a.pct)}
+/* ---------- backup ---------- */
+function backupData(){return {app:'majlis-alwaraq',v:1,at:Date.now(),games:{hand:G.hand,trix:G.trix,tarneeb:G.tarneeb},hist:HIST.remote||HIST.local}}
+async function importBackup(txt){let d;try{d=JSON.parse(txt)}catch(e){return toast('⚠️ الملف غير صالح','bad')}
+  if(!d||d.app!=='majlis-alwaraq'||!d.games)return toast('⚠️ هذا ليس ملف نسخة احتياطية لمجلس الورق','bad');
+  if(!await confirmBox('استرجاع النسخة الاحتياطية',`سيتم استبدال اللعب الحالي بنسخة ${esc(fmtDate(+d.at))} ودمج سجل السهرات (${(d.hist||[]).length} لعبة).`,'استرجاع','gold'))return;
+  for(const g of GAMES)if(d.games[g]){G[g]=Object.assign(DEF[g](),d.games[g]);save(g)}
+  const ids=new Set(HIST.local.map(r=>r.id));(Array.isArray(d.hist)?d.hist:[]).forEach(r=>{if(r&&r.id&&!ids.has(r.id)){const c=Object.assign({},r);delete c.up;HIST.local.push(c);if(SYNC.db)SYNC.db.doc('history/'+c.id).set(c).then(()=>{c.up=true;store.set(KEY.hist,HIST.local)}).catch(()=>{})}});
+  HIST.local.sort((a,b)=>(+b.at||0)-(+a.at||0));store.set(KEY.hist,HIST.local);closeSheet();render();toast('✓ تم استرجاع النسخة الاحتياطية','ok')}
+function backupSheet(){openSheet('💾 النسخة الاحتياطية',{body:()=>`<div class="note" style="margin:0 2px 10px">احفظ نسخة من كل الألعاب الجارية وسجل السهرات، وارجعها في أي جهاز أو بعد تغيير الجوال.</div>
+  <button class="btn gold block" data-a="bkSave">💾 حفظ ملف النسخة</button><button class="btn soft block mt" data-a="bkCopy">📋 نسخ النسخة كنص</button>
+  <div class="grp-l">استرجاع</div><label class="btn block dash" style="cursor:pointer">📂 اختر ملف النسخة (.json)<input type="file" id="bkFile" accept=".json,application/json,text/plain" style="display:none"></label>
+  <textarea class="field mt" id="bkTxt" placeholder="أو الصق نص النسخة هنا" style="min-height:110px"></textarea><button class="btn soft block mt" data-a="bkPaste">↩ استرجاع من النص</button>`})}
 /* ---------- history: archive + view ---------- */
 const GI={hand:'🃏',trix:'👑',tarneeb:'♠️'},GN={hand:'الهند',trix:'التركس',tarneeb:'الطرنيب'};
 function summarize(g){const s=G[g];
   if(g==='hand'){const ps=[...s.players].sort((a,b)=>(H.isOut(a)-H.isOut(b))||(H.total(a)-H.total(b)));const w=ps[0];
-    return {game:g,mode:{saudi:'هند سعودي',jhand:'هند جواكر',normal:'هند حر'}[s.variant]||'هند',rounds:s.rounds.length,rows:ps.map(p=>({n:p.name,t:H.total(p)})),winner:w.name,winners:[w.name]}}
+    const hx={};s.rounds.forEach(r=>{if(!r.m)return;for(const id in r.m.st){const p=s.players.find(q=>q.id===id);if(!p)continue;const o=hx[p.name]=hx[p.name]||{out:0,hand:0,none:0};const v=r.m.st[id];if(v==='out'){if(r.m.hand)o.hand++;else o.out++}else if(v==='none')o.none++}});
+    return {game:g,mode:{saudi:'هند سعودي',jhand:'هند جواكر',normal:'هند حر'}[s.variant]||'هند',rounds:s.rounds.length,rows:ps.map(p=>({n:p.name,t:H.total(p)})),players:ps.map(p=>p.name),hx,winner:w.name,winners:[w.name]}}
   if(g==='trix'){const T=TX.totals(),ps=[...s.players].sort((a,b)=>T[b.id]-T[a.id]);const rows=ps.map(p=>({n:p.name,t:T[p.id]}));const mode=(s.type==='complex'?'كمبلكس':'تركس')+(s.mode==='teams'?' · شراكة':' · فردي');
-    if(s.mode==='teams'){const TT=TX.teamTotals(T),i=TT[0]>=TT[1]?0:1,mem=s.teams[i].map(id=>TX.name(id));return {game:g,mode,rounds:s.rounds.length,rows,teams:[0,1].map(k=>({n:s.teamNames[k],t:TT[k]})),winner:s.teamNames[i],winners:mem}}
-    return {game:g,mode,rounds:s.rounds.length,rows,winner:ps[0].name,winners:[ps[0].name]}}
+    if(s.mode==='teams'){const TT=TX.teamTotals(T),i=TT[0]>=TT[1]?0:1,mem=s.teams[i].map(id=>TX.name(id));return {game:g,mode,rounds:s.rounds.length,rows,players:s.players.map(p=>p.name),teams:[0,1].map(k=>({n:s.teamNames[k],t:TT[k]})),winner:s.teamNames[i],winners:mem}}
+    return {game:g,mode,rounds:s.rounds.length,rows,players:s.players.map(p=>p.name),winner:ps[0].name,winners:[ps[0].name]}}
   const t=TB.totals(),i=t[0]>=t[1]?0:1;
-  return {game:g,mode:'طرنيب · '+(s.target||'مفتوح'),rounds:s.rounds.length,rows:[0,1].map(k=>({n:s.teams[k].name+' ('+s.teams[k].players.map(short).join(' + ')+')',t:t[k]})),winner:s.teams[i].name,winners:[...s.teams[i].players]}}
+  return {game:g,mode:'طرنيب · '+(s.target||'مفتوح'),rounds:s.rounds.length,rows:[0,1].map(k=>({n:s.teams[k].name+' ('+s.teams[k].players.map(short).join(' + ')+')',t:t[k]})),players:[...s.teams[0].players,...s.teams[1].players],winner:s.teams[i].name,winners:[...s.teams[i].players]}}
 function archive(g){if(!G[g].rounds.length)return;const rec=summarize(g);rec.at=Date.now();rec.id=rec.at+'_'+uid();
   HIST.local.unshift(rec);HIST.local=HIST.local.slice(0,200);store.set(KEY.hist,HIST.local);
   if(SYNC.db)SYNC.db.doc('history/'+rec.id).set(rec).then(()=>{rec.up=true;store.set(KEY.hist,HIST.local)}).catch(()=>toast('⚠️ لم تُحفظ السهرة في السجل المشترك','warn'));
   toast(`📜 حُفظت ${GN[g]} في سجل السهرات`,'gold')}
 function fmtDate(ms){try{return new Date(ms).toLocaleString('ar-u-nu-latn',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}catch(e){return ''}}
 function renderHist(){const L=hlist();
-  if(!L.length)return `<div class="card empty">📜 لا توجد سهرات محفوظة بعد<br><span class="muted">عند إنهاء أي لعبة أو تصفيرها تُحفظ نتيجتها هنا تلقائياً، مع جدول أبطال المجلس.</span></div>`;
-  const W={};L.forEach(r=>(r.winners||[r.winner]).forEach(n=>{const k=short(n);W[k]=W[k]||{hand:0,trix:0,tarneeb:0,all:0};if(W[k][r.game]!=null)W[k][r.game]++;W[k].all++}));
-  const lb=Object.entries(W).sort((a,b)=>b[1].all-a[1].all);
-  const cnt=g=>L.filter(r=>r.game===g).length;
+  const bk=`<button class="btn block dash" style="margin-top:14px" data-a="backup">💾 النسخة الاحتياطية (حفظ / استرجاع)</button>`;
+  if(!L.length)return `<div class="card empty">📜 لا توجد سهرات محفوظة بعد<br><span class="muted">عند إنهاء أي لعبة أو تصفيرها تُحفظ نتيجتها هنا تلقائياً، مع جدول أبطال المجلس والإحصائيات.</span></div>`+bk;
+  const ST=playerStats(),cnt=g=>L.filter(r=>r.game===g).length;
   let h=`<div class="stats">${stat('🃏 الهند',cnt('hand'))}${stat('👑 التركس',cnt('trix'))}${stat('♠️ الطرنيب',cnt('tarneeb'))}</div>`;
-  h+=`<div class="sec-title"><span>🏆 أبطال المجلس</span><span class="muted">عدد مرات الفوز</span></div><div class="card p0"><div class="tbl-wrap"><table class="log lb"><thead><tr><th>#</th><th>اللاعب</th><th>🃏</th><th>👑</th><th>♠️</th><th>المجموع</th></tr></thead><tbody>${lb.map(([n,v],i)=>`<tr><td>${i?i+1:'👑'}</td><td class="c-name">${esc(n)}</td><td>${v.hand}</td><td>${v.trix}</td><td>${v.tarneeb}</td><td class="gold">${v.all}</td></tr>`).join('')}</tbody></table></div></div>`;
+  const top=ST[0];if(top&&top.w)h+=`<div class="kbanner"><div><span class="muted">بطل المجلس</span><b>👑 ${esc(top.n)}</b><span class="muted">${top.w} فوز من ${top.p} لعبة · أطول سلسلة ${top.best}</span></div><div class="kprog">${top.pct}%</div></div>`;
+  h+=`<div class="sec-title"><span>🏆 أبطال المجلس</span><span class="muted">اسحب الجدول للجانب</span></div><div class="card p0"><div class="tbl-wrap"><table class="log lb"><thead><tr><th>#</th><th>اللاعب</th><th>فوز</th><th>لعب</th><th>النسبة</th><th>🔥 أطول سلسلة</th><th>🃏</th><th>👑</th><th>♠️</th></tr></thead><tbody>${ST.map((o,i)=>`<tr><td>${i||!o.w?i+1:'👑'}</td><td class="c-name">${esc(o.n)}${o.cur>1?`<small>🔥 فائز آخر ${o.cur} مرات</small>`:''}</td><td class="gold">${o.w}</td><td>${o.p}</td><td>${o.pct}%</td><td>${o.best}</td><td>${o.g.hand}</td><td>${o.g.trix}</td><td>${o.g.tarneeb}</td></tr>`).join('')}</tbody></table></div></div>`;
+  const HS=ST.filter(o=>o.out+o.hd+o.none);if(HS.length)h+=`<div class="sec-title"><span>🃏 إحصائيات الهند</span><span class="muted">من الجولات المسجلة</span></div><div class="card p0"><div class="tbl-wrap"><table class="log lb"><thead><tr><th>اللاعب</th><th>🏁 خلّص</th><th>✋ هند</th><th>⛔ ما نزّل</th></tr></thead><tbody>${[...HS].sort((a,b)=>(b.hd*2+b.out)-(a.hd*2+a.out)).map(o=>`<tr><td class="c-name">${esc(o.n)}</td><td class="pos">${o.out}</td><td class="gold">${o.hd}</td><td class="neg">${o.none}</td></tr>`).join('')}</tbody></table></div></div>`;
   h+=`<div class="sec-title"><span>السهرات السابقة</span><span class="muted">${L.length} لعبة</span></div>`;
   h+=L.map(r=>`<div class="hcard"><div class="hcard-h"><span style="font-size:22px">${GI[r.game]||'🎴'}</span><b>${esc(GN[r.game]||'')} <span class="muted">· ${esc(r.mode||'')} · ${+r.rounds||0} جولة</span><br><span class="muted">${esc(fmtDate(+r.at))}</span></b><button class="mini red" data-a="histDel" data-id="${esc(r.id)}" aria-label="حذف من السجل">${ic('trash',17)}</button></div>
     <div class="mt">👑 الفائز: <b class="gold">${esc(r.winner)}</b></div>
     ${r.teams?`<div class="hrows">${r.teams.map(t=>`<span class="${t.n===r.winner?'w':''}">${esc(t.n)}: ${+t.t}</span>`).join('')}</div>`:''}
     <div class="hrows">${(r.rows||[]).map(x=>`<span class="${!r.teams&&x.n===r.winner?'w':''}">${esc(short(x.n))}: <b dir="ltr">${+x.t}</b></span>`).join('')}</div></div>`).join('');
-  return h}
-function histText(){const L=hlist(),W={};L.forEach(r=>(r.winners||[r.winner]).forEach(n=>{const k=short(n);W[k]=(W[k]||0)+1}));
-  return '🐺 *مجلس الورق | الديب*\n🏆 *أبطال المجلس*\n━━━━━━━━━━━━━━\n'+Object.entries(W).sort((a,b)=>b[1]-a[1]).map(([n,v],i)=>`${i?(i+1)+'.':'👑'} ${n}: *${v}* فوز`).join('\n')+`\n━━━━━━━━━━━━━━\n🎴 ${L.length} لعبة مسجلة`}
+  return h+bk}
+function histText(){const L=hlist(),ST=playerStats();
+  return '🐺 *مجلس الورق | الديب*\n🏆 *أبطال المجلس*\n━━━━━━━━━━━━━━\n'+ST.map((o,i)=>`${i||!o.w?(i+1)+'.':'👑'} ${o.n}: *${o.w}* فوز من ${o.p} (${o.pct}%)${o.best>1?' · 🔥'+o.best:''}`).join('\n')+`\n━━━━━━━━━━━━━━\n🎴 ${L.length} لعبة مسجلة`}
 /* ---------- rules ---------- */
 const RULES={
 hand:`<h4>🇸🇦 الهند السعودي (جواكر)</h4><ul><li>من 2 إلى 5 لاعبين، بدون شراكة، بورقتين كاملتين مع جوكرين (106 ورقة).</li><li>كل لاعب 14 ورقة، واللاعب على يمين الموزّع 15 ويبدأ بالرمي.</li><li>أول تنزيل لكل لاعب لازم يكون مجموعه 51 أو أكثر.</li><li>من يسحب من الأرض لازم ينزّل في نفس الدور.</li><li>الآس 11 (وواحد إذا جاء مع 2 و3)، والجوكر بقيمة الورقة اللي يعوّضها.</li><li>اللي يخلّص −30، ومن نزّل تُحسب عليه أوراقه الباقية (الآس 11، الجوكر 15)، ومن ما نزّل +100.</li><li>الهند (تخليص بضربة وحدة بدون إضافة على أوراق الغير) يضاعف كل النقاط: −60 / +200.</li><li>اللعبة 5 جولات، والأقل نقاطاً يفوز.</li></ul><h4>🃏 الهند (جواكر)</h4><ul><li>نفس الأساسيات، لكن في الهند: اللي خلّص −60 وتتضاعف أوراق اللاعبين الباقية، ومن ما نزّل +100.</li></ul>`,
@@ -605,7 +672,16 @@ A.editRound=t=>({hand:handRoundSheet,trix:trixRoundSheet,tarneeb:tarRoundSheet})
 A.closeSheet=closeSheet;
 A.delRound=async t=>{const g=UI.tab,s=G[g],i=s.rounds.findIndex(r=>r.id===t.dataset.id);if(i<0)return;if(!await confirmBox('حذف الجولة',`هل تريد حذف الجولة رقم ${i+1} نهائياً؟`,'حذف'))return;s.rounds.splice(i,1);save(g);render();toast('🗑️ تم حذف الجولة '+(i+1))};
 A.undo=async()=>{const g=UI.tab;if(g==='hist')return;const s=G[g];if(!s.rounds.length)return toast('لا توجد جولات للتراجع','warn');if(!await confirmBox('تراجع عن آخر جولة',`سيتم حذف الجولة رقم ${s.rounds.length}.`,'تراجع'))return;s.rounds.pop();save(g);render();toast('↩ تم التراجع عن آخر جولة','ok')};
-A.share=async()=>{const t=UI.tab==='hist'?histText():shareText(UI.tab);if(await copyText(t))toast('✓ تم نسخ الملخص — الصقه في الواتساب','ok');else dialog({title:'انسخ الملخص',msg:`<textarea class="field" readonly onfocus="this.select()">${esc(t)}</textarea><br><a class="btn block soft" style="text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">فتح واتساب</a>`,buttons:[{label:'إغلاق',value:1}],cancel:null})};
+A.share=()=>shareSheet();
+A.dealNext=t=>{const g=t.dataset.g;G[g].dealer=(G[g].dealer||0)+1;save(g);render();const x=dealInfo(g);if(x)toast('🎴 الموزّع الآن: '+short(x.d),'gold')};
+A.imgShare=async()=>{if(!IMG.cv)return;try{const b=await imgBlob(),f=new File([b],fname(),{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'مجلس الورق'});return}}catch(e){if(e&&e.name==='AbortError')return}toast('المشاركة المباشرة غير متاحة هنا — احفظ الصورة أو اضغط عليها مطوّلاً','warn')};
+A.imgSave=async()=>{if(!IMG.cv)return;const r=await saveFile(fname(),await imgBlob(),'image/png');toast(r==='ok'?'✓ تم حفظ الصورة':r==='declined'?'لم تُحفظ الصورة':'⚠️ تعذّر الحفظ — اضغط على الصورة مطوّلاً',r==='ok'?'ok':'warn')};
+A.backup=backupSheet;
+A.bkSave=async()=>{const r=await saveFile('majlis-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(backupData()),'application/json');toast(r==='ok'?'✓ تم حفظ ملف النسخة':r==='declined'?'لم يُحفظ الملف':'⚠️ تعذّر الحفظ — استخدم «نسخ كنص»',r==='ok'?'ok':'warn')};
+A.bkCopy=async()=>{toast(await copyText(JSON.stringify(backupData()))?'✓ نُسخت النسخة — الصقها في ملاحظة أو رسالة لنفسك':'⚠️ تعذّر النسخ',	'ok')};
+A.bkPaste=()=>{const t=$('#bkTxt');if(!t||!t.value.trim())return toast('الصق نص النسخة أولاً','warn');importBackup(t.value.trim())};
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='bkFile'&&e.target.files&&e.target.files[0]){const f=e.target.files[0];f.text().then(importBackup).catch(()=>toast('⚠️ تعذّر قراءة الملف','bad'))}});
+A.shareTextNow=async()=>{const t=UI.tab==='hist'?histText():shareText(UI.tab);if(await copyText(t))toast('✓ تم نسخ الملخص — الصقه في الواتساب','ok');else dialog({title:'انسخ الملخص',msg:`<textarea class="field" readonly onfocus="this.select()">${esc(t)}</textarea><br><a class="btn block soft" style="text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">فتح واتساب</a>`,buttons:[{label:'إغلاق',value:1}],cancel:null})};
 A.resetGame=async t=>{const g=t.dataset.g;const nm={hand:'الهند',trix:'التركس',tarneeb:'الطرنيب'}[g];if(!await confirmBox('تصفير '+nm,'سيتم حذف كل جولات '+nm+' وبدء لعبة جديدة بنفس اللاعبين.','تصفير'))return;resetData(g);save(g);closeSheet();render();namesSheet(g)};
 /* inline name edit */
 function nameRef(g,k){const [t,a,b]=k.split(':');
@@ -618,10 +694,11 @@ A.hSel=t=>{SC.sel=t.dataset.id;sheetRender()};
 A.hSet=t=>{SC.d[SC.sel]=+t.dataset.v;sheetRender()};
 A.hAdd=t=>{SC.d[SC.sel]+=+t.dataset.v;sheetRender()};
 A.hSign=()=>{SC.d[SC.sel]=-SC.d[SC.sel];sheetRender()};
-A.hClr=()=>{if(SC.saudi)SC.c[SC.sel]=0;else SC.d[SC.sel]=0;sheetRender()};
+A.hClr=()=>{if(SC.saudi){SC.c[SC.sel]=0;SC.stk[SC.sel]=[]}else SC.d[SC.sel]=0;sheetRender()};
 A.hHand=()=>{SC.hand=!SC.hand;sheetRender()};
 A.hSt=t=>{let v=t.dataset.v;const wasOut=SC.st[SC.sel]==='out';if(v==='hand'||v==='out'){for(const id in SC.st)if(SC.st[id]==='out')SC.st[id]='down';SC.hand=v==='hand';v='out'}else if(wasOut)SC.hand=false;SC.st[SC.sel]=v;if(v!=='down')SC.c[SC.sel]=0;sheetRender()};
-A.hCard=t=>{SC.c[SC.sel]+=+t.dataset.v;sheetRender()};
+A.hCard=t=>{SC.c[SC.sel]+=+t.dataset.v;(SC.stk[SC.sel]=SC.stk[SC.sel]||[]).push([t.dataset.l,+t.dataset.v]);sheetRender()};
+A.hCardUndo=()=>{const k=SC.stk[SC.sel];if(!k||!k.length)return;const x=k.pop();SC.c[SC.sel]=Math.max(0,SC.c[SC.sel]-x[1]);sheetRender()};
 IN.hCards=t=>{SC.c[SC.sel]=Math.max(0,num(t.value));const v=handVal(SC,SC.sel),el=$('#hv_'+SC.sel);if(el){el.textContent=sgn(v);el.className='val '+hcls(v)}};
 IN.hInp=t=>{const v=num(t.value);SC.d[SC.sel]=v;const el=$('#hv_'+SC.sel);if(el){el.textContent=sgn(v);el.className='val '+hcls(v)}};
 A.hSave=()=>{const ctx=SC,g=G.hand;let d=ctx.d,meta=null;if(ctx.saudi){if(ctx.ps.filter(p=>ctx.st[p.id]==='out').length!==1)return toast('⚠️ حدّد اللاعب الذي خلّص','bad');d={};ctx.ps.forEach(p=>d[p.id]=handVal(ctx,p.id));meta={v:ctx.v,hand:ctx.hand,st:{...ctx.st},c:{...ctx.c}}}else if(Object.values(d).every(v=>v===0))return toast('أدخل نقاط الجولة أولاً','warn');
@@ -644,6 +721,7 @@ IN.hsName=t=>{const p=G.hand.players.find(x=>x.id===t.dataset.id),v=t.value.trim
 A.hsMove=t=>{const a=G.hand.players,i=+t.dataset.i,j=i+ +t.dataset.d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save('hand');sheetRender()};
 A.hsDel=async t=>{const g=G.hand,p=g.players.find(x=>x.id===t.dataset.id);if(!p||g.players.length<=2)return;if(!await confirmBox('حذف لاعب',`حذف ${esc(p.name)} وكل نقاطه من الجولات؟`,'حذف'))return;g.players=g.players.filter(x=>x!==p);g.rounds.forEach(r=>delete r.s[p.id]);g.rounds=g.rounds.filter(r=>Object.keys(r.s).length);save('hand');sheetRender();toast('تم حذف '+p.name)};
 A.hsVar=t=>{G.hand.variant=t.dataset.v;if(t.dataset.v!=='normal'){G.hand.cap=0;if(G.hand.players.length>5)toast('قانون جواكر 2–5 لاعبين — احذف الزائدين من القائمة','warn')}save('hand');sheetRender();render()};
+IN.hsCv=t=>{const g=G.hand;g.cv=Object.assign({},handCV(),{[t.dataset.k]:Math.max(0,num(t.value))});save('hand')};
 A.hsMax=t=>{G.hand.maxRounds=+t.dataset.v;save('hand');sheetRender()};
 A.hsCap=t=>{G.hand.cap=+t.dataset.v||0;save('hand');sheetRender()};
 A.hsAct=t=>{G.hand.capAction=t.dataset.v;save('hand');sheetRender()};

@@ -2433,7 +2433,7 @@ function renderLeaderboard() {
         const color = danger ? 'text-red-400' : p.out ? 'text-gray-400' : p.total < 0 ? 'text-emerald-400' : first ? 'text-yellow-300' : 'text-white';
         const d = before[p.id] ? before[p.id] - p.rank : 0;
         const move = d > 0 ? `<span class="text-emerald-400 text-xs font-black shrink-0">▲ ${d}</span>` : d < 0 ? `<span class="text-red-400 text-xs font-black shrink-0">▼ ${-d}</span>` : '';
-        const info = p.out ? `المركز ${PLACES[p.rank]}${p.outAt >= 0 ? ` • خرج في الجولة ${p.outAt + 1}` : ''}` : [n ? (first ? 'المتصدر' : `الفرق عن الأول ${p.gapFromLeader}`) : '', limit > 0 ? `باقي ${limit - p.total} عن ${limit}` : 'لعب مفتوح'].filter(Boolean).join(' • ');
+        const info = p.out ? `المركز ${PLACES[p.rank]}${p.outAt >= 0 ? ` • خرج في الجولة ${p.outAt + 1}` : ''}` : [n ? (first ? (state.ended ? 'الفائز' : 'المتصدر') : `الفرق عن الأول ${p.gapFromLeader}`) : '', state.ended ? '' : limit > 0 ? `باقي ${limit - p.total} عن ${limit}` : 'لعب مفتوح'].filter(Boolean).join(' • ');
         return `
             <div class="rounded-2xl border p-3 ${card}">
                 <div class="flex items-center justify-between gap-2">
@@ -2774,7 +2774,7 @@ function evaluateEnd(prevOut) {
     }
     if (auto) return finishGame(auto);
     const list = standings(), out = list.filter(p => p.out && !prevOut.includes(p.id)), back = list.filter(p => !p.out && prevOut.includes(p.id));
-    if (out.length) { buzz([40, 60, 40]); showToast(`${names(out)} وصل ${state.lossLimit} وخرج 💀 الباقين يكمّلون`, 'warn'); }
+    if (out.length) { buzz([40, 60, 40]); showToast(`${names(out)} ${out.length > 1 ? 'وصلوا' : 'وصل'} ${state.lossLimit} ${out.length > 1 ? 'وخرجوا' : 'وخرج'} 💀 الباقين يكمّلون`, 'warn'); }
     else if (back.length) showToast(`رجع ${names(back)} للعبة. إذا فاتته جولات، سجّلها من ✏️ في السجل`, 'info');
 }
 // لعبة محفوظة من نسخة قبل: إذا القاعدة تقول إنها انتهت، تنتهي وتنحفظ، والعكس

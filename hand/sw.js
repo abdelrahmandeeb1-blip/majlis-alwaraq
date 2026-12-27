@@ -1,5 +1,5 @@
 // حاسبة الهند: تشتغل بدون نت. الملفات تنحفظ أول مرة، وأي تحديث ينزل في الخلفية للفتحة الجاية.
-const PREFIX = 'hand-aldeeb-', CACHE = PREFIX + '8a5a9e0fd8', FILES = ["./","index.html","manifest.webmanifest","fonts/cairo-arabic-wght-normal.woff2","fonts/cairo-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","icons/icon-512.png"];
+const PREFIX = 'hand-aldeeb-', CACHE = PREFIX + 'd4d8927892', FILES = ["./","index.html","manifest.webmanifest","fonts/cairo-arabic-wght-normal.woff2","fonts/cairo-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","icons/icon-512.png"];
 const fill = () => caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))));
 self.addEventListener('install', e => e.waitUntil(fill().then(() => self.skipWaiting())));
 // نمسح نسخنا القديمة بس، لأن مجلس الورق على نفس الموقع وله حفظه

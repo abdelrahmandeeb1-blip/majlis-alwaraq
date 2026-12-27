@@ -2684,6 +2684,8 @@ function commitRound() {
     saveState();
     renderAll();
     evaluateEnd(prevOut);
+    // شريط الترتيب ما يغطي أول لاعب في الجولة الجاية
+    if (!boardInView && !state.ended) scrollToEl('entrySection');
 }
 
 function startEditRound(id) {

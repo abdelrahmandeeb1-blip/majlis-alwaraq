@@ -1,0 +1,3368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة الهند | الديب</title>
+    <meta name="theme-color" content="#0a0d12">
+    <meta name="description" content="حساب نقاط لعبة الهند وسجل السهرات">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icons/apple-180.png">
+    <link rel="preload" href="fonts/cairo-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url(fonts/cairo-arabic-wght-normal.woff2) format('woff2');
+  unicode-range: U+20, U+A0, U+60C-60D, U+615, U+61B, U+61F, U+621-63A, U+640-656, U+658, U+660-671, U+679, U+67E, U+686, U+688, U+691, U+698, U+6A1, U+6A4, U+6A9, U+6AF, U+6BA, U+6BE, U+6C1-6C3, U+6CC, U+6D2-6D4, U+6F0-6F9, U+FB51, U+FB57-FB59, U+FB67-FB69, U+FB6B-FB6D, U+FB7B-FB7D, U+FB89, U+FB8B, U+FB8D, U+FB8F-FB91, U+FB93-FB95, U+FB9F, U+FBA7-FBA9, U+FBAB-FBAD, U+FBAF, U+FBB1-FBB9, U+FBBD-FBBE, U+FBE8-FBE9, U+FBFD-FBFF, U+FC43-FC44, U+FC64-FC65, U+FC67-FC6B, U+FC6D-FC71, U+FC73-FC77, U+FC79-FC7B, U+FC86-FC87, U+FC8A-FC8B, U+FC8D-FC8F, U+FC91-FC92, U+FC94, U+FC96, U+FCFB-FCFE, U+FD05-FD08, U+FD0D-FD10, U+FD17-FD1A, U+FD21-FD24, U+FD29-FD2C, U+FD3E-FD3F, U+FDF2, U+FE82, U+FE84, U+FE86, U+FE88, U+FE8A-FE8C, U+FE8E, U+FE90-FE92, U+FE94, U+FE96-FE98, U+FE9A-FE9C, U+FE9E-FEA0, U+FEA2-FEA4, U+FEA6-FEA8, U+FEAA, U+FEAC, U+FEAE, U+FEB0, U+FEB2-FEB4, U+FEB6-FEB8, U+FEBA-FEBC, U+FEBE-FEC0, U+FEC2-FEC4, U+FEC6-FEC8, U+FECA-FECC, U+FECE-FED0, U+FED2-FED4, U+FED6-FED8, U+FEDA-FEDC, U+FEDE-FEE0, U+FEE2-FEE4, U+FEE6-FEE8, U+FEEA-FEEC, U+FEEE, U+FEF0, U+FEF2-FEFC;
+}
+
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url(fonts/cairo-latin-wght-normal.woff2) format('woff2');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: Cairo, sans-serif; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+:root { color-scheme: dark; }
+body {
+    background-color: #0a0d12;
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(234, 179, 8, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 15% 35%, rgba(16, 185, 129, 0.06) 0%, transparent 45%);
+    color: #f3f4f6;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+}
+body.modal-open { overflow: hidden; }
+button { touch-action: manipulation; }
+button:focus-visible, label:focus-within { outline: 2px solid #fde047; outline-offset: 2px; }
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0e1218; }
+::-webkit-scrollbar-thumb { background: #2b3648; border-radius: 9999px; }
+.gold-glow { box-shadow: 0 0 22px rgba(234, 179, 8, 0.28); }
+.wolf svg { width: 84%; height: 84%; }
+#winnerModal .wolf svg { width: 100%; height: 100%; }
+.btn-press { transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease; }
+.btn-press:active { transform: scale(0.95); }
+.tab-btn { min-height: 44px; border-radius: 12px; font-weight: 800; font-size: 14px; color: #9ca3af; border: 1px solid transparent; }
+.tab-btn.on { background: rgba(234, 179, 8, .15); border-color: rgba(234, 179, 8, .5); color: #fde047; }
+.chip { min-height: 44px; padding: 4px 8px; border-radius: 12px; border: 1px solid #273142; background: #131820; color: #e5e7eb; font-weight: 800; font-size: 13px; line-height: 1.35; }
+.chip.on { border: 2px solid #facc15; background: rgba(234, 179, 8, .15); color: #fde047; }
+.big-btn { height: 58px; border-radius: 14px; border: 1px solid; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.big-btn.green { background: rgba(16, 185, 129, .15); border-color: rgba(16, 185, 129, .45); color: #6ee7b7; }
+.big-btn.red { background: rgba(239, 68, 68, .15); border-color: rgba(239, 68, 68, .45); color: #fca5a5; }
+.big-btn.green.on { background: #10b981; border-color: #6ee7b7; color: #04130d; }
+.big-btn.red.on { background: #dc2626; border-color: #fca5a5; color: #fff; }
+.big-btn.dim { opacity: .3; }
+.target-btn { height: 64px; border-radius: 16px; border: 1px solid #273142; background: #0d1117; color: #e5e7eb; font-weight: 900; font-size: 24px; }
+.target-btn.on { background: #eab308; border-color: #fde047; color: #0a0d12; }
+.wa-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: #16a34a; color: #fff; font-weight: 900; }
+.rank-cell { padding: 3px 6px; border-radius: 10px; text-align: center; background: #131820; border: 1px solid #273142; color: #e5e7eb; }
+.rank-cell.first { background: #eab308; border-color: #fde047; color: #0a0d12; }
+.rules h2 { font-weight: 900; color: #fde047; font-size: 16px; margin: 18px 0 8px; }
+.rules h2:first-child { margin-top: 0; }
+.rules ul { padding-inline-start: 18px; list-style: disc; font-size: 14px; line-height: 1.9; color: #e5e7eb; }
+.rules .note { font-size: 13px; color: #9ca3af; margin-top: 8px; }
+.rule-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #1f2937; font-size: 14px; }
+.rule-row b { white-space: nowrap; font-weight: 900; }
+#confetti i { position: absolute; top: -18px; width: 8px; height: 14px; border-radius: 2px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(112vh) rotate(760deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } #confetti { display: none; } }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+.pointer-events-none {
+  pointer-events: none;
+}
+.visible {
+  visibility: visible;
+}
+.fixed {
+  position: fixed;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.sticky {
+  position: sticky;
+}
+.inset-0 {
+  inset: 0px;
+}
+.inset-x-0 {
+  left: 0px;
+  right: 0px;
+}
+.-left-96 {
+  left: -24rem;
+}
+.-top-96 {
+  top: -24rem;
+}
+.bottom-0 {
+  bottom: 0px;
+}
+.left-1\/2 {
+  left: 50%;
+}
+.top-0 {
+  top: 0px;
+}
+.top-4 {
+  top: 1rem;
+}
+.top-full {
+  top: 100%;
+}
+.z-30 {
+  z-index: 30;
+}
+.z-40 {
+  z-index: 40;
+}
+.z-50 {
+  z-index: 50;
+}
+.z-\[60\] {
+  z-index: 60;
+}
+.col-span-2 {
+  grid-column: span 2 / span 2;
+}
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+.my-1 {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+.my-3 {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+.mb-2\.5 {
+  margin-bottom: 0.625rem;
+}
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+.mb-4 {
+  margin-bottom: 1rem;
+}
+.mt-0\.5 {
+  margin-top: 0.125rem;
+}
+.mt-1 {
+  margin-top: 0.25rem;
+}
+.mt-2 {
+  margin-top: 0.5rem;
+}
+.mt-2\.5 {
+  margin-top: 0.625rem;
+}
+.mt-3 {
+  margin-top: 0.75rem;
+}
+.block {
+  display: block;
+}
+.inline-block {
+  display: inline-block;
+}
+.flex {
+  display: flex;
+}
+.table {
+  display: table;
+}
+.grid {
+  display: grid;
+}
+.hidden {
+  display: none;
+}
+.h-1 {
+  height: 0.25rem;
+}
+.h-11 {
+  height: 2.75rem;
+}
+.h-12 {
+  height: 3rem;
+}
+.h-14 {
+  height: 3.5rem;
+}
+.h-2 {
+  height: 0.5rem;
+}
+.h-20 {
+  height: 5rem;
+}
+.h-28 {
+  height: 7rem;
+}
+.h-5 {
+  height: 1.25rem;
+}
+.h-7 {
+  height: 1.75rem;
+}
+.h-9 {
+  height: 2.25rem;
+}
+.h-full {
+  height: 100%;
+}
+.max-h-\[94vh\] {
+  max-height: 94vh;
+}
+.min-h-\[20px\] {
+  min-height: 20px;
+}
+.min-h-\[32px\] {
+  min-height: 32px;
+}
+.min-h-\[44px\] {
+  min-height: 44px;
+}
+.min-h-screen {
+  min-height: 100vh;
+}
+.w-11 {
+  width: 2.75rem;
+}
+.w-12 {
+  width: 3rem;
+}
+.w-20 {
+  width: 5rem;
+}
+.w-24 {
+  width: 6rem;
+}
+.w-44 {
+  width: 11rem;
+}
+.w-5 {
+  width: 1.25rem;
+}
+.w-6 {
+  width: 1.5rem;
+}
+.w-7 {
+  width: 1.75rem;
+}
+.w-9 {
+  width: 2.25rem;
+}
+.w-full {
+  width: 100%;
+}
+.w-max {
+  width: max-content;
+}
+.min-w-0 {
+  min-width: 0px;
+}
+.max-w-3xl {
+  max-width: 48rem;
+}
+.max-w-\[72px\] {
+  max-width: 72px;
+}
+.max-w-\[92vw\] {
+  max-width: 92vw;
+}
+.max-w-full {
+  max-width: 100%;
+}
+.max-w-lg {
+  max-width: 32rem;
+}
+.max-w-md {
+  max-width: 28rem;
+}
+.max-w-sm {
+  max-width: 24rem;
+}
+.flex-1 {
+  flex: 1 1 0%;
+}
+.shrink-0 {
+  flex-shrink: 0;
+}
+.border-collapse {
+  border-collapse: collapse;
+}
+.-translate-x-1\/2 {
+  --tw-translate-x: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.-translate-y-4 {
+  --tw-translate-y: -1rem;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.scroll-mt-36 {
+  scroll-margin-top: 9rem;
+}
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.grid-cols-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.grid-cols-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.grid-cols-\[104px_minmax\(0\2c 1fr\)\] {
+  grid-template-columns: 104px minmax(0,1fr);
+}
+.grid-cols-\[minmax\(0\2c 1fr\)_72px\] {
+  grid-template-columns: minmax(0,1fr) 72px;
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.items-start {
+  align-items: flex-start;
+}
+.items-end {
+  align-items: flex-end;
+}
+.items-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-1 {
+  gap: 0.25rem;
+}
+.gap-1\.5 {
+  gap: 0.375rem;
+}
+.gap-2 {
+  gap: 0.5rem;
+}
+.gap-2\.5 {
+  gap: 0.625rem;
+}
+.gap-3 {
+  gap: 0.75rem;
+}
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.375rem * var(--tw-space-y-reverse));
+}
+.space-y-2 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.5rem * var(--tw-space-y-reverse));
+}
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.625rem * var(--tw-space-y-reverse));
+}
+.space-y-3 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.75rem * var(--tw-space-y-reverse));
+}
+.space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1rem * var(--tw-space-y-reverse));
+}
+.space-y-5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1.25rem * var(--tw-space-y-reverse));
+}
+.divide-y > :not([hidden]) ~ :not([hidden]) {
+  --tw-divide-y-reverse: 0;
+  border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+  border-bottom-width: calc(1px * var(--tw-divide-y-reverse));
+}
+.divide-gray-800\/70 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgb(31 41 55 / 0.7);
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.overflow-x-auto {
+  overflow-x: auto;
+}
+.overflow-y-auto {
+  overflow-y: auto;
+}
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+.rounded-2xl {
+  border-radius: 1rem;
+}
+.rounded-3xl {
+  border-radius: 1.5rem;
+}
+.rounded-full {
+  border-radius: 9999px;
+}
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+.rounded-xl {
+  border-radius: 0.75rem;
+}
+.rounded-t-3xl {
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+}
+.border {
+  border-width: 1px;
+}
+.border-2 {
+  border-width: 2px;
+}
+.border-b {
+  border-bottom-width: 1px;
+}
+.border-t {
+  border-top-width: 1px;
+}
+.border-t-2 {
+  border-top-width: 2px;
+}
+.border-dashed {
+  border-style: dashed;
+}
+.border-amber-500\/40 {
+  border-color: rgb(245 158 11 / 0.4);
+}
+.border-amber-500\/50 {
+  border-color: rgb(245 158 11 / 0.5);
+}
+.border-cardBorder {
+  --tw-border-opacity: 1;
+  border-color: rgb(39 49 66 / var(--tw-border-opacity, 1));
+}
+.border-cardBorder\/80 {
+  border-color: rgb(39 49 66 / 0.8);
+}
+.border-emerald-500\/30 {
+  border-color: rgb(16 185 129 / 0.3);
+}
+.border-emerald-500\/50 {
+  border-color: rgb(16 185 129 / 0.5);
+}
+.border-emerald-500\/60 {
+  border-color: rgb(16 185 129 / 0.6);
+}
+.border-gray-700 {
+  --tw-border-opacity: 1;
+  border-color: rgb(55 65 81 / var(--tw-border-opacity, 1));
+}
+.border-gray-800 {
+  --tw-border-opacity: 1;
+  border-color: rgb(31 41 55 / var(--tw-border-opacity, 1));
+}
+.border-red-500\/30 {
+  border-color: rgb(239 68 68 / 0.3);
+}
+.border-red-500\/40 {
+  border-color: rgb(239 68 68 / 0.4);
+}
+.border-red-500\/50 {
+  border-color: rgb(239 68 68 / 0.5);
+}
+.border-slate-600 {
+  --tw-border-opacity: 1;
+  border-color: rgb(71 85 105 / var(--tw-border-opacity, 1));
+}
+.border-yellow-500\/30 {
+  border-color: rgb(234 179 8 / 0.3);
+}
+.border-yellow-500\/40 {
+  border-color: rgb(234 179 8 / 0.4);
+}
+.border-yellow-500\/50 {
+  border-color: rgb(234 179 8 / 0.5);
+}
+.border-yellow-500\/60 {
+  border-color: rgb(234 179 8 / 0.6);
+}
+.border-yellow-500\/70 {
+  border-color: rgb(234 179 8 / 0.7);
+}
+.bg-\[\#07090d\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(7 9 13 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#080a0e\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(8 10 14 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#080b0f\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(8 11 15 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#090c10\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(9 12 16 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#0a0d12\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(10 13 18 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#0a0d12\]\/90 {
+  background-color: rgb(10 13 18 / 0.9);
+}
+.bg-\[\#0a0d12\]\/95 {
+  background-color: rgb(10 13 18 / 0.95);
+}
+.bg-\[\#0d1117\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(13 17 23 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#0e131a\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(14 19 26 / var(--tw-bg-opacity, 1));
+}
+.bg-amber-500\/10 {
+  background-color: rgb(245 158 11 / 0.1);
+}
+.bg-amber-500\/20 {
+  background-color: rgb(245 158 11 / 0.2);
+}
+.bg-amber-500\/5 {
+  background-color: rgb(245 158 11 / 0.05);
+}
+.bg-amber-950\/95 {
+  background-color: rgb(69 26 3 / 0.95);
+}
+.bg-black\/80 {
+  background-color: rgb(0 0 0 / 0.8);
+}
+.bg-black\/90 {
+  background-color: rgb(0 0 0 / 0.9);
+}
+.bg-cardDark {
+  --tw-bg-opacity: 1;
+  background-color: rgb(19 24 32 / var(--tw-bg-opacity, 1));
+}
+.bg-cardDark\/90 {
+  background-color: rgb(19 24 32 / 0.9);
+}
+.bg-cardDark\/95 {
+  background-color: rgb(19 24 32 / 0.95);
+}
+.bg-cardElevated {
+  --tw-bg-opacity: 1;
+  background-color: rgb(26 33 44 / var(--tw-bg-opacity, 1));
+}
+.bg-emerald-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(16 185 129 / var(--tw-bg-opacity, 1));
+}
+.bg-emerald-500\/10 {
+  background-color: rgb(16 185 129 / 0.1);
+}
+.bg-emerald-500\/15 {
+  background-color: rgb(16 185 129 / 0.15);
+}
+.bg-emerald-950\/95 {
+  background-color: rgb(2 44 34 / 0.95);
+}
+.bg-gray-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(75 85 99 / var(--tw-bg-opacity, 1));
+}
+.bg-gray-800 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 41 55 / var(--tw-bg-opacity, 1));
+}
+.bg-gray-800\/90 {
+  background-color: rgb(31 41 55 / 0.9);
+}
+.bg-gray-900 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(17 24 39 / var(--tw-bg-opacity, 1));
+}
+.bg-red-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(239 68 68 / var(--tw-bg-opacity, 1));
+}
+.bg-red-500\/10 {
+  background-color: rgb(239 68 68 / 0.1);
+}
+.bg-red-500\/15 {
+  background-color: rgb(239 68 68 / 0.15);
+}
+.bg-red-500\/20 {
+  background-color: rgb(239 68 68 / 0.2);
+}
+.bg-red-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(220 38 38 / var(--tw-bg-opacity, 1));
+}
+.bg-red-600\/20 {
+  background-color: rgb(220 38 38 / 0.2);
+}
+.bg-red-950\/30 {
+  background-color: rgb(69 10 10 / 0.3);
+}
+.bg-slate-900\/95 {
+  background-color: rgb(15 23 42 / 0.95);
+}
+.bg-yellow-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(234 179 8 / var(--tw-bg-opacity, 1));
+}
+.bg-yellow-500\/10 {
+  background-color: rgb(234 179 8 / 0.1);
+}
+.bg-yellow-500\/15 {
+  background-color: rgb(234 179 8 / 0.15);
+}
+.bg-yellow-500\/20 {
+  background-color: rgb(234 179 8 / 0.2);
+}
+.bg-gradient-to-l {
+  background-image: linear-gradient(to left, var(--tw-gradient-stops));
+}
+.bg-gradient-to-tr {
+  background-image: linear-gradient(to top right, var(--tw-gradient-stops));
+}
+.from-yellow-500 {
+  --tw-gradient-from: #eab308 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(234 179 8 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.from-yellow-500\/20 {
+  --tw-gradient-from: rgb(234 179 8 / 0.2) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(234 179 8 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.from-yellow-600 {
+  --tw-gradient-from: #ca8a04 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(202 138 4 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.via-amber-500 {
+  --tw-gradient-to: rgb(245 158 11 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #f59e0b var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.via-cardDark {
+  --tw-gradient-to: rgb(19 24 32 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #131820 var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.via-emerald-500 {
+  --tw-gradient-to: rgb(16 185 129 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #10b981 var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.via-yellow-300 {
+  --tw-gradient-to: rgb(253 224 71 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #fde047 var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.to-amber-500 {
+  --tw-gradient-to: #f59e0b var(--tw-gradient-to-position);
+}
+.to-cardDark {
+  --tw-gradient-to: #131820 var(--tw-gradient-to-position);
+}
+.to-yellow-500 {
+  --tw-gradient-to: #eab308 var(--tw-gradient-to-position);
+}
+.to-yellow-600 {
+  --tw-gradient-to: #ca8a04 var(--tw-gradient-to-position);
+}
+.p-0\.5 {
+  padding: 0.125rem;
+}
+.p-1\.5 {
+  padding: 0.375rem;
+}
+.p-2\.5 {
+  padding: 0.625rem;
+}
+.p-3 {
+  padding: 0.75rem;
+}
+.p-3\.5 {
+  padding: 0.875rem;
+}
+.p-4 {
+  padding: 1rem;
+}
+.p-5 {
+  padding: 1.25rem;
+}
+.p-8 {
+  padding: 2rem;
+}
+.p-\[2px\] {
+  padding: 2px;
+}
+.px-1 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+.px-1\.5 {
+  padding-left: 0.375rem;
+  padding-right: 0.375rem;
+}
+.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.px-2\.5 {
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+}
+.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+.px-3\.5 {
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+}
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.px-5 {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+.py-0\.5 {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+}
+.py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+.py-1\.5 {
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+.py-2\.5 {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.py-8 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+.pb-28 {
+  padding-bottom: 7rem;
+}
+.pb-3 {
+  padding-bottom: 0.75rem;
+}
+.pt-1 {
+  padding-top: 0.25rem;
+}
+.pt-2 {
+  padding-top: 0.5rem;
+}
+.pt-3 {
+  padding-top: 0.75rem;
+}
+.text-left {
+  text-align: left;
+}
+.text-center {
+  text-align: center;
+}
+.text-right {
+  text-align: right;
+}
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+.text-4xl {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+.text-base {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.font-black {
+  font-weight: 900;
+}
+.font-bold {
+  font-weight: 700;
+}
+.font-extrabold {
+  font-weight: 800;
+}
+.font-semibold {
+  font-weight: 600;
+}
+.leading-none {
+  line-height: 1;
+}
+.leading-relaxed {
+  line-height: 1.625;
+}
+.leading-snug {
+  line-height: 1.375;
+}
+.leading-tight {
+  line-height: 1.25;
+}
+.tracking-tight {
+  letter-spacing: -0.025em;
+}
+.text-amber-200 {
+  --tw-text-opacity: 1;
+  color: rgb(253 230 138 / var(--tw-text-opacity, 1));
+}
+.text-amber-300 {
+  --tw-text-opacity: 1;
+  color: rgb(252 211 77 / var(--tw-text-opacity, 1));
+}
+.text-amber-400 {
+  --tw-text-opacity: 1;
+  color: rgb(251 191 36 / var(--tw-text-opacity, 1));
+}
+.text-black {
+  --tw-text-opacity: 1;
+  color: rgb(0 0 0 / var(--tw-text-opacity, 1));
+}
+.text-emerald-200 {
+  --tw-text-opacity: 1;
+  color: rgb(167 243 208 / var(--tw-text-opacity, 1));
+}
+.text-emerald-300 {
+  --tw-text-opacity: 1;
+  color: rgb(110 231 183 / var(--tw-text-opacity, 1));
+}
+.text-emerald-400 {
+  --tw-text-opacity: 1;
+  color: rgb(52 211 153 / var(--tw-text-opacity, 1));
+}
+.text-gray-100 {
+  --tw-text-opacity: 1;
+  color: rgb(243 244 246 / var(--tw-text-opacity, 1));
+}
+.text-gray-200 {
+  --tw-text-opacity: 1;
+  color: rgb(229 231 235 / var(--tw-text-opacity, 1));
+}
+.text-gray-300 {
+  --tw-text-opacity: 1;
+  color: rgb(209 213 219 / var(--tw-text-opacity, 1));
+}
+.text-gray-400 {
+  --tw-text-opacity: 1;
+  color: rgb(156 163 175 / var(--tw-text-opacity, 1));
+}
+.text-gray-500 {
+  --tw-text-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+}
+.text-gray-600 {
+  --tw-text-opacity: 1;
+  color: rgb(75 85 99 / var(--tw-text-opacity, 1));
+}
+.text-red-200 {
+  --tw-text-opacity: 1;
+  color: rgb(254 202 202 / var(--tw-text-opacity, 1));
+}
+.text-red-300 {
+  --tw-text-opacity: 1;
+  color: rgb(252 165 165 / var(--tw-text-opacity, 1));
+}
+.text-red-400 {
+  --tw-text-opacity: 1;
+  color: rgb(248 113 113 / var(--tw-text-opacity, 1));
+}
+.text-slate-100 {
+  --tw-text-opacity: 1;
+  color: rgb(241 245 249 / var(--tw-text-opacity, 1));
+}
+.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+.text-yellow-300 {
+  --tw-text-opacity: 1;
+  color: rgb(253 224 71 / var(--tw-text-opacity, 1));
+}
+.text-yellow-400 {
+  --tw-text-opacity: 1;
+  color: rgb(250 204 21 / var(--tw-text-opacity, 1));
+}
+.underline {
+  text-decoration-line: underline;
+}
+.line-through {
+  text-decoration-line: line-through;
+}
+.antialiased {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.opacity-0 {
+  opacity: 0;
+}
+.opacity-30 {
+  opacity: 0.3;
+}
+.opacity-40 {
+  opacity: 0.4;
+}
+.shadow-2xl {
+  --tw-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-lg {
+  --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-yellow-500\/20 {
+  --tw-shadow-color: rgb(234 179 8 / 0.2);
+  --tw-shadow: var(--tw-shadow-colored);
+}
+.shadow-yellow-900\/30 {
+  --tw-shadow-color: rgb(113 63 18 / 0.3);
+  --tw-shadow: var(--tw-shadow-colored);
+}
+.ring-2 {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+.ring-yellow-400 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(250 204 21 / var(--tw-ring-opacity, 1));
+}
+.filter {
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.backdrop-blur-md {
+  --tw-backdrop-blur: blur(12px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+.backdrop-blur-sm {
+  --tw-backdrop-blur: blur(4px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+.backdrop-blur-xl {
+  --tw-backdrop-blur: blur(24px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.duration-300 {
+  transition-duration: 300ms;
+}
+.selection\:bg-yellow-500\/30 *::selection {
+  background-color: rgb(234 179 8 / 0.3);
+}
+.selection\:text-yellow-200 *::selection {
+  --tw-text-opacity: 1;
+  color: rgb(254 240 138 / var(--tw-text-opacity, 1));
+}
+.selection\:bg-yellow-500\/30::selection {
+  background-color: rgb(234 179 8 / 0.3);
+}
+.selection\:text-yellow-200::selection {
+  --tw-text-opacity: 1;
+  color: rgb(254 240 138 / var(--tw-text-opacity, 1));
+}
+.hover\:bg-amber-500\/30:hover {
+  background-color: rgb(245 158 11 / 0.3);
+}
+.hover\:bg-emerald-500\/25:hover {
+  background-color: rgb(16 185 129 / 0.25);
+}
+.hover\:bg-gray-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(55 65 81 / var(--tw-bg-opacity, 1));
+}
+.hover\:bg-gray-800:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 41 55 / var(--tw-bg-opacity, 1));
+}
+.hover\:bg-red-500:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(239 68 68 / var(--tw-bg-opacity, 1));
+}
+.hover\:bg-red-500\/20:hover {
+  background-color: rgb(239 68 68 / 0.2);
+}
+.hover\:bg-red-600\/30:hover {
+  background-color: rgb(220 38 38 / 0.3);
+}
+.hover\:bg-yellow-400:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(250 204 21 / var(--tw-bg-opacity, 1));
+}
+.hover\:bg-yellow-500\/25:hover {
+  background-color: rgb(234 179 8 / 0.25);
+}
+.hover\:from-yellow-400:hover {
+  --tw-gradient-from: #facc15 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(250 204 21 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.hover\:to-amber-400:hover {
+  --tw-gradient-to: #fbbf24 var(--tw-gradient-to-position);
+}
+.focus\:border-yellow-400:focus {
+  --tw-border-opacity: 1;
+  border-color: rgb(250 204 21 / var(--tw-border-opacity, 1));
+}
+.focus\:border-yellow-500:focus {
+  --tw-border-opacity: 1;
+  border-color: rgb(234 179 8 / var(--tw-border-opacity, 1));
+}
+.focus\:outline-none:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.disabled\:opacity-30:disabled {
+  opacity: 0.3;
+}
+.disabled\:opacity-40:disabled {
+  opacity: 0.4;
+}
+@media (min-width: 640px) {
+
+  .sm\:flex {
+    display: flex;
+  }
+
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sm\:items-center {
+    align-items: center;
+  }
+
+  .sm\:gap-2 {
+    gap: 0.5rem;
+  }
+
+  .sm\:rounded-3xl {
+    border-radius: 1.5rem;
+  }
+
+  .sm\:p-4 {
+    padding: 1rem;
+  }
+
+  .sm\:p-5 {
+    padding: 1.25rem;
+  }
+
+  .sm\:px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .sm\:text-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
+  .sm\:text-xl {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+}
+
+    </style>
+</head>
+<body class="min-h-screen pb-28 antialiased selection:bg-yellow-500/30 selection:text-yellow-200">
+
+    <!-- إشعار عائم -->
+    <div id="toast" role="status" aria-live="polite" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300 max-w-[92vw] w-max">
+        <div id="toastInner" class="px-5 py-3 rounded-2xl shadow-2xl border flex items-center gap-2.5 text-sm font-bold backdrop-blur-md">
+            <span id="toastIcon">✨</span>
+            <span id="toastMsg"></span>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي: شعار الديب وأزرار التحكم -->
+    <header class="sticky top-0 z-30 backdrop-blur-xl bg-[#0a0d12]/90 border-b border-cardBorder/80">
+        <div class="max-w-3xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="relative w-12 h-12 rounded-full p-[2px] bg-gradient-to-tr from-yellow-600 via-yellow-300 to-yellow-500 gold-glow shrink-0">
+                    <div class="wolf w-full h-full rounded-full bg-[#0e131a] flex items-center justify-center overflow-hidden relative">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="46" stroke="url(#ringGold)" stroke-width="2" stroke-dasharray="6 3" opacity="0.7"/>
+                            <!-- الأذنان وهيكل الرأس الهندسي -->
+                            <path d="M22 15L37 33L50 28L63 33L78 15L83 45L89 58L73 74L50 90L27 74L11 58L17 45L22 15Z" fill="url(#wolfFill)" stroke="#fde047" stroke-width="2.6" stroke-linejoin="round"/>
+                            <!-- خطوط هندسية داخلية -->
+                            <path d="M25 23L34 35L21 42L25 23Z" fill="#0a0d12"/>
+                            <path d="M75 23L66 35L79 42L75 23Z" fill="#0a0d12"/>
+                            <path d="M50 28L40 56L50 74L60 56L50 28Z" fill="#141b24" stroke="#eab308" stroke-width="1.2"/>
+                            <!-- العيون الذهبية الحادة -->
+                            <polygon points="28,48 41,53 33,56" fill="#fde047"/>
+                            <polygon points="72,48 59,53 67,56" fill="#fde047"/>
+                            <!-- الأنف -->
+                            <polygon points="44,74 56,74 50,83" fill="#fde047"/>
+                            <defs>
+                                <linearGradient id="wolfFill" x1="15" y1="15" x2="85" y2="90" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#eab308"/>
+                                    <stop offset="50%" stop-color="#854d0e"/>
+                                    <stop offset="100%" stop-color="#1f2937"/>
+                                </linearGradient>
+                                <linearGradient id="ringGold" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#fde047"/>
+                                    <stop offset="100%" stop-color="#a16207"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-base sm:text-xl font-black tracking-tight text-white leading-snug">
+                        حاسبة الهند <span class="text-yellow-400">| الديب</span>
+                    </h1>
+                    <p id="gameStatusSubtitle" class="text-xs text-gray-400 font-bold truncate"></p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button onclick="openSetupModal()" class="btn-press hidden sm:flex px-3 h-11 rounded-xl bg-gradient-to-l from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-black font-black text-sm shadow-lg shadow-yellow-500/20 items-center gap-1.5">اللاعبين والعدد</button>
+                <a data-wa href="https://wa.me/" target="_blank" rel="noopener" title="إرسال النتيجة بالواتساب" aria-label="إرسال النتيجة بالواتساب" class="wa-btn btn-press w-11 h-11 rounded-xl"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21l1.6-4.8A8.5 8.5 0 1112 20.5a8.6 8.6 0 01-4.2-1.1L3 21z"/></svg></a>
+                <button onclick="openResetModal()" title="تصفير / لعبة جديدة" aria-label="تصفير أو لعبة جديدة" class="btn-press w-11 h-11 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                </button>
+            </div>
+        </div>
+        <!-- الترتيب يبقى ظاهر وقت التسجيل -->
+        <div id="rankStrip" aria-hidden="true" class="hidden absolute top-full inset-x-0 max-w-3xl mx-auto grid gap-1 px-2 py-1.5 bg-[#0a0d12]/95 border-b border-cardBorder"></div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-3 sm:px-4 pt-3">
+
+        <!-- التبويبات -->
+        <nav class="grid grid-cols-3 gap-1.5 p-1.5 mb-4 rounded-2xl bg-cardDark border border-cardBorder" aria-label="أقسام الحاسبة">
+            <button id="tab_play" onclick="showTab('play')" class="tab-btn">🃏 اللعب</button>
+            <button id="tab_nights" onclick="showTab('nights')" class="tab-btn">🏆 السهرات</button>
+            <button id="tab_rules" onclick="showTab('rules')" class="tab-btn">📖 القوانين</button>
+        </nav>
+
+        <!-- ================= اللعب ================= -->
+        <div id="view_play" class="space-y-5">
+
+            <div id="winnerCard"></div>
+
+            <!-- شريط اللعبة: الموزّع + اللاعبين والإعدادات -->
+            <div class="bg-cardDark/90 border border-yellow-500/30 rounded-2xl p-3 space-y-2.5 shadow-lg">
+                <div class="flex items-center justify-between gap-2">
+                    <p class="text-sm font-bold text-gray-300 min-w-0">🎴 يوزّع: <strong id="dealerName" class="text-yellow-300"></strong><br><span class="text-xs text-gray-400">يبدأ بالرمي: <strong id="starterName" class="text-gray-200"></strong></span></p>
+                    <button onclick="nextDealer()" class="btn-press h-11 px-3 shrink-0 rounded-xl bg-cardElevated border border-cardBorder text-gray-200 text-xs font-extrabold">غيّر الموزّع</button>
+                </div>
+                <button onclick="openSetupModal()" class="btn-press w-full h-11 px-3 rounded-xl bg-cardElevated hover:bg-gray-800 border border-yellow-500/40 text-yellow-300 text-sm font-extrabold flex items-center justify-center gap-1.5">
+                    ✏️ الأسماء والعدد والقواعد (<span id="quickBarCount">4</span> لاعبين)
+                </button>
+            </div>
+
+            <!-- 1. لوحة الصدارة -->
+            <section aria-label="لوحة الصدارة">
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <h2 class="text-base sm:text-lg font-black text-white">👑 ترتيب الطاولة <span class="text-xs font-semibold text-gray-400">(الأقل يتصدر)</span></h2>
+                    <span id="roundsCountBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-cardDark border border-cardBorder text-yellow-300 whitespace-nowrap"></span>
+                </div>
+                <div id="leaderboardGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                <div class="mt-2.5"><div class="grid grid-cols-[minmax(0,1fr)_72px] gap-2"><a data-wa href="https://wa.me/" target="_blank" rel="noopener" class="wa-btn btn-press h-11 rounded-xl text-sm"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21l1.6-4.8A8.5 8.5 0 1112 20.5a8.6 8.6 0 01-4.2-1.1L3 21z"/></svg> إرسال بالواتساب</a><button onclick="copyWhatsAppSummary()" class="btn-press h-11 rounded-xl bg-cardElevated border border-cardBorder text-gray-200 text-sm font-extrabold">نسخ</button></div></div>
+            </section>
+
+            <!-- 2. تسجيل الجولة -->
+            <section id="entrySection" class="bg-cardDark/95 border border-cardBorder rounded-3xl p-3 sm:p-5 shadow-2xl relative overflow-hidden scroll-mt-36">
+                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-l from-yellow-500 via-emerald-500 to-yellow-500"></div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pt-1">
+                    <div>
+                        <h2 id="entrySectionTitle" class="text-base sm:text-lg font-black text-white"></h2>
+                        <p id="entryHint" class="text-xs text-gray-400 mt-0.5"></p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="cancelEditBtn" onclick="cancelEditRound()" class="hidden btn-press px-3 h-11 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold">إلغاء التعديل</button>
+                        <button onclick="clearCurrentInputs()" class="btn-press px-3 h-11 rounded-xl bg-gray-800/90 hover:bg-gray-700 border border-gray-700 text-gray-300 text-xs font-bold">تصفير الخانات</button>
+                    </div>
+                </div>
+                <div id="roundInputsContainer" class="space-y-2"></div>
+                <div id="restBar" class="mt-2.5"></div>
+            </section>
+
+            <!-- 3. سجل الجولات -->
+            <section class="bg-cardDark/90 border border-cardBorder rounded-3xl p-3 sm:p-5 space-y-4">
+                <h2 class="text-base sm:text-lg font-black text-white">📜 سجل الجولات</h2>
+                <div id="historyEmptyState" class="py-8 text-center border border-dashed border-gray-800 rounded-2xl">
+                    <div class="text-3xl mb-2">🂡</div>
+                    <p class="text-sm font-bold text-gray-400">لا توجد جولات مسجلة حتى الآن</p>
+                </div>
+                <div id="historyTableWrapper" class="hidden overflow-x-auto rounded-2xl border border-cardBorder">
+                    <table class="w-full text-sm text-right border-collapse">
+                        <thead id="historyTableHead" class="bg-[#0d1117] text-gray-300 text-xs border-b border-cardBorder"></thead>
+                        <tbody id="historyTableBody" class="divide-y divide-gray-800/70"></tbody>
+                        <tfoot id="historyTableFoot" class="bg-[#0d1117] font-black border-t-2 border-yellow-500/40"></tfoot>
+                    </table>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button id="endGameBtn" onclick="askEndGame()" class="btn-press col-span-2 h-11 rounded-xl bg-yellow-500/15 hover:bg-yellow-500/25 border border-yellow-500/40 text-yellow-300 text-xs font-extrabold">🏁 إنهاء اللعبة</button>
+                    <button onclick="openResetModal()" class="btn-press col-span-2 h-11 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 text-xs font-extrabold">تصفير / لعبة جديدة</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= السهرات ================= -->
+        <div id="view_nights" class="space-y-5 hidden">
+            <div id="nightsContent" class="space-y-5"></div>
+            <section class="bg-cardDark/90 border border-cardBorder rounded-3xl p-3.5 sm:p-5 space-y-3">
+                <h2 class="text-base font-black text-white">💾 النسخة الاحتياطية</h2>
+                <p id="storageNote" class="text-xs text-gray-400 leading-relaxed"></p>
+                <div class="grid grid-cols-2 gap-2">
+                    <button id="backupFileBtn" onclick="saveBackupFile()" class="btn-press h-12 rounded-xl bg-yellow-500 hover:bg-yellow-400 text-black text-sm font-black">حفظ ملف</button>
+                    <button onclick="copyBackup()" class="btn-press h-12 rounded-xl bg-cardElevated border border-yellow-500/40 text-yellow-300 text-sm font-extrabold">نسخ كنص</button>
+                </div>
+                <button onclick="openRestoreModal()" class="btn-press w-full h-12 rounded-xl bg-cardElevated border border-cardBorder text-gray-200 text-sm font-extrabold">استرجاع نسخة</button>
+            </section>
+        </div>
+
+        <!-- ================= القوانين ================= -->
+        <div id="view_rules" class="space-y-4 hidden">
+            <section class="bg-cardDark/90 border border-cardBorder rounded-3xl p-4 sm:p-5 rules">
+                <h2>🃏 الهند حسب جواكر</h2>
+                <ul>
+                    <li>تنلعب بورقتين كاملتين مع جوكرين (106 ورقة).</li>
+                    <li>لكل لاعب 14 ورقة، واللي على يمين الموزّع ياخذ 15 ويبدأ بالرمي.</li>
+                    <li>أول نزول لازم مجموعه 51 أو أكثر.</li>
+                    <li>اللعبة 5 جولات، والأقل نقاطاً يفوز.</li>
+                </ul>
+                <h2>🧮 حساب الجولة</h2>
+                <div class="rule-row"><span>خلّص عادي (نزول)</span><b class="text-emerald-300" dir="ltr">-30</b></div>
+                <div class="rule-row"><span>هند: نزّل كل ورقه مرة وحدة وما أضاف على نزول غيره</span><b class="text-emerald-300" dir="ltr">-60</b></div>
+                <div class="rule-row"><span>نزّل وباقي بيده ورق</span><b>مجموع ورقه</b></div>
+                <div class="rule-row"><span>خسر (ما نزّل)</span><b class="text-red-300" dir="ltr">+100</b></div>
+                <div class="rule-row"><span>خسر في جولة الهند</span><b class="text-red-300" dir="ltr">+200</b></div>
+                <div class="rule-row"><span>ورق الباقين في جولة الهند</span><b class="text-yellow-300" dir="ltr">×2</b></div>
+                <h2>🂡 قيمة الورق في اليد</h2>
+                <div class="rule-row"><span>من 2 إلى 10</span><b>بقيمتها</b></div>
+                <div class="rule-row"><span>الولد والبنت والشايب</span><b>10</b></div>
+                <div class="rule-row"><span>الآس</span><b>11</b></div>
+                <div class="rule-row"><span>الجوكر</span><b>15</b></div>
+                <p class="note">قيمة الصور 10 هي المتعارف عليها، وصفحة جواكر ما تذكرها.</p>
+            </section>
+            <section class="bg-cardDark/90 border border-cardBorder rounded-3xl p-4 sm:p-5 rules">
+                <h2>🐺 قواعد الطاولة عندكم</h2>
+                <ul>
+                    <li>لاعبين أو 3 أو 4، والأربعة هي الحد الأقصى.</li>
+                    <li><b dir="ltr">-120</b> هند دبل و<b dir="ltr">-200</b> ملوكي/لون من قواعدكم، مو من جواكر، وتلقاها تحت زر «ورق» عند كل لاعب. تبدأ بمضاعفة ×2 على الباقين، وتقدر تغيّرها وقت التسجيل إلى ×1 أو ×4، والحاسبة تتذكر آخر اختيار.</li>
+                    <li>قبل ما تبدأ اللعبة تختارون الرقم: 500 أو 800 أو 1000.</li>
+                    <li>اللي يوصل الرقم يخرج ويصير الأخير، والباقين يكمّلون. اللي يخرج بعده يكون قبله في الترتيب، وآخر واحد يبقى هو الفائز.</li>
+                    <li>إذا خرج اثنين في نفس الجولة، الأقل نقاطاً مركزه أحسن. وإذا خرج كل الباقين مع بعض، الأقل نقاطاً بينهم يفوز.</li>
+                    <li>اللعب المفتوح و5 جولات موجودين في «خيارات ثانية»، وفيهم الأقل نقاطاً يفوز.</li>
+                    <li>جواكر ما توضّح هل +100 تتضاعف في الهند. الحاسبة تحسبها +200، وتقدر تخليها +100 من الإعدادات.</li>
+                </ul>
+                <button onclick="openSetupModal()" class="btn-press w-full h-12 mt-3 rounded-xl bg-cardElevated border border-yellow-500/40 text-yellow-300 text-sm font-extrabold">فتح الإعدادات</button>
+            </section>
+        </div>
+    </main>
+
+    <!-- الشريط السفلي -->
+    <div id="bottomBar" class="fixed bottom-0 inset-x-0 z-30 bg-[#0a0d12]/95 backdrop-blur-xl border-t border-cardBorder">
+        <div class="max-w-3xl mx-auto px-3 py-2.5 grid grid-cols-[104px_minmax(0,1fr)] gap-2">
+            <button id="undoBtn" onclick="undoLast()" class="btn-press h-14 px-2 rounded-2xl bg-cardElevated border border-cardBorder text-gray-200 font-extrabold text-sm leading-tight disabled:opacity-40">
+                ↩ تراجع<span id="undoLabel" class="block text-xs font-bold text-gray-400 truncate"></span>
+            </button>
+            <button id="submitRoundBtn" onclick="primaryAction()" class="btn-press h-14 px-4 rounded-2xl bg-gradient-to-l from-yellow-500 via-amber-500 to-yellow-600 hover:from-yellow-400 hover:to-amber-400 text-black font-black text-base sm:text-lg shadow-lg shadow-yellow-900/30">
+                <span id="submitRoundBtnText">اعتماد الجولة</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- نافذة اللاعبين والقواعد -->
+    <div id="setupModal" role="dialog" aria-modal="true" aria-labelledby="setupTitle" class="modal fixed inset-0 z-40 hidden items-end sm:items-center justify-center sm:p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-cardDark border border-cardBorder rounded-t-3xl sm:rounded-3xl w-full max-w-lg max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-3.5 border-b border-cardBorder flex items-center justify-between bg-[#0e131a]">
+                <h3 id="setupTitle" class="text-base sm:text-lg font-black text-white"></h3>
+                <button onclick="closeSetupModal()" aria-label="إغلاق" class="w-11 h-11 flex items-center justify-center rounded-xl bg-gray-800 text-gray-300">✕</button>
+            </div>
+
+            <div id="setupBody" class="p-3.5 overflow-y-auto space-y-4">
+                <!-- على كم نلعب -->
+                <div>
+                    <p class="text-base font-black text-white mb-2">على كم تلعبون؟</p>
+                    <div class="grid grid-cols-3 gap-2" id="limitChips"></div>
+                    <p id="targetNote" class="text-xs text-gray-400 mt-2 leading-relaxed"></p>
+                </div>
+
+                <!-- الأسماء -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-extrabold text-gray-200">أسماء اللاعبين بترتيب الجلوس</span>
+                        <span id="draftCountLabel" class="text-xs font-black px-2.5 py-0.5 rounded-full bg-yellow-500/20 text-yellow-300 border border-yellow-500/30"></span>
+                    </div>
+                    <p id="playersNote" class="hidden mb-2 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/40 text-amber-200 text-sm font-bold"></p>
+                    <div id="setupPlayersList" class="space-y-2"></div>
+                    <div id="knownNames" class="flex flex-wrap gap-1.5 mt-2.5"></div>
+                    <button type="button" onclick="restoreDefaultFourNames()" class="h-11 text-xs font-bold text-yellow-400 underline">مسح الأسماء (لاعب 1 إلى 4)</button>
+                </div>
+
+                <!-- العدد -->
+                <div class="bg-[#0d1117] border border-cardBorder rounded-2xl p-3">
+                    <p class="text-sm font-extrabold text-white mb-2.5">عدد اللاعبين على الطاولة</p>
+                    <div class="grid grid-cols-3 gap-1.5 mb-2.5">
+                        <button type="button" onclick="setDraftPlayerCount(2)" data-count="2" class="count-btn chip">2</button>
+                        <button type="button" onclick="setDraftPlayerCount(3)" data-count="3" class="count-btn chip">3</button>
+                        <button type="button" onclick="setDraftPlayerCount(4)" data-count="4" class="count-btn chip">4</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="addPlayerBtn" onclick="addPlayerInSetup()" class="disabled:opacity-40 btn-press h-11 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold">+ إضافة لاعب</button>
+                        <button type="button" onclick="removeLastPlayerInSetup()" class="btn-press h-11 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 text-xs font-bold">- إنقاص لاعب</button>
+                    </div>
+                </div>
+
+                <!-- دخول لاعب أثناء اللعب -->
+                <div id="midGameNewPlayerBox" class="hidden bg-amber-500/10 border border-amber-500/40 rounded-2xl p-3 space-y-2.5">
+                    <p class="text-amber-300 font-extrabold text-sm">⚡ اللاعب الجديد يدخل بكم؟</p>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button type="button" onclick="selectNewPlayerMode('zero')" id="modeBtn_zero"><span class="block text-white">من 0</span><span class="block text-xs text-gray-400 mt-0.5">رصيد صفر</span></button>
+                        <button type="button" onclick="selectNewPlayerMode('highest')" id="modeBtn_highest"><span class="block text-white">بأعلى نقاط</span><span id="highestScorePreview" class="block text-xs text-amber-300 mt-0.5"></span></button>
+                        <button type="button" onclick="selectNewPlayerMode('reset')" id="modeBtn_reset"><span class="block text-red-300">لعبة جديدة</span><span class="block text-xs text-gray-400 mt-0.5">تصفير للجميع</span></button>
+                    </div>
+                </div>
+
+                <!-- خيارات ثانية -->
+                <details id="moreRules" class="bg-[#0d1117] border border-cardBorder rounded-2xl">
+                    <summary class="p-3 min-h-[44px] text-sm font-extrabold text-gray-200 cursor-pointer">خيارات ثانية</summary>
+                    <div class="px-3 pb-3 space-y-3">
+                        <button type="button" id="jawakerPresetBtn" onclick="applyJawakerPreset()" class="btn-press w-full h-11 rounded-xl bg-cardElevated border border-yellow-500/40 text-yellow-300 text-xs font-extrabold">قواعد جواكر: 5 جولات والأقل يفوز</button>
+                        <div>
+                            <label for="lossLimitInput" class="block text-sm font-extrabold text-gray-200 mb-2">رقم ثاني للعبة</label>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <input id="lossLimitInput" type="number" inputmode="numeric" min="0" step="10" placeholder="0 = مفتوح" oninput="setupDirty = true; renderRuleChips()" class="w-full min-w-0 px-3.5 h-11 rounded-xl bg-[#080a0e] border border-cardBorder text-white font-black text-base focus:outline-none focus:border-yellow-500">
+                                <button type="button" id="openGameBtn" onclick="setLimitPreset(0)" class="chip">لعب مفتوح</button>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-sm font-extrabold text-gray-200 mb-2">عدد الجولات</p>
+                            <div class="grid grid-cols-4 gap-1.5" id="roundsChips"></div>
+                        </div>
+                        <div>
+                            <p class="text-sm font-extrabold text-gray-200 mb-2">في جولة الهند</p>
+                            <div class="grid gap-1.5" id="handChips"></div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- راحة اللعب -->
+                <div class="bg-[#0d1117] border border-cardBorder rounded-2xl p-3">
+                    <p class="text-sm font-extrabold text-gray-200 mb-2">وقت اللعب</p>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button type="button" id="pref_awake" onclick="togglePref('awake')" class="chip">الشاشة تبقى شغالة</button>
+                        <button type="button" id="pref_buzz" onclick="togglePref('buzz')" class="chip">اهتزاز مع الضغط</button>
+                    </div>
+                    <p id="prefsNote" class="text-xs text-gray-400 mt-2"></p>
+                </div>
+            </div>
+
+            <div class="p-3.5 border-t border-cardBorder bg-[#0e131a] flex items-center gap-2.5">
+                <button id="setupSaveBtn" onclick="saveSetupChanges()" class="btn-press flex-1 h-12 rounded-xl bg-gradient-to-l from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-black font-black text-base shadow-lg"></button>
+                <button onclick="closeSetupModal()" class="btn-press px-4 h-12 rounded-xl bg-gray-800 text-gray-300 font-bold text-sm">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- تعديل سريع لاسم لاعب -->
+    <div id="quickRenameModal" role="dialog" aria-modal="true" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-cardDark border border-yellow-500/40 rounded-3xl w-full max-w-sm p-5 shadow-2xl">
+            <h3 class="text-base font-black text-white mb-3">✏️ تعديل اسم اللاعب</h3>
+            <input id="quickRenameInput" type="text" maxlength="24" aria-label="اسم اللاعب" placeholder="اكتب اسم اللاعب..." onkeydown="if(event.key==='Enter') saveQuickRename()" class="w-full px-4 h-12 rounded-xl bg-[#090c10] border border-cardBorder focus:border-yellow-400 focus:outline-none text-white font-extrabold text-base mb-4">
+            <div class="flex gap-2">
+                <button onclick="saveQuickRename()" class="btn-press flex-1 h-12 rounded-xl bg-yellow-500 hover:bg-yellow-400 text-black font-black text-sm">حفظ الاسم</button>
+                <button onclick="closeModal('quickRenameModal')" class="btn-press px-4 h-12 rounded-xl bg-gray-800 text-gray-300 font-bold text-sm">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- عدّاد ورق اليد -->
+    <div id="cardsModal" role="dialog" aria-modal="true" class="modal fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-cardDark border border-cardBorder rounded-t-3xl sm:rounded-3xl w-full max-w-md p-4 shadow-2xl">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="text-base font-black text-white min-w-0 truncate">🂡 ورق <span id="cardsName" class="text-yellow-300"></span></h3>
+                <strong id="cardsSum" dir="ltr" class="text-2xl font-black text-white shrink-0">0</strong>
+            </div>
+            <div id="cardsGrid" class="grid grid-cols-5 gap-1.5"></div>
+            <p id="cardsList" class="text-sm text-gray-400 font-bold my-3 min-h-[20px]" dir="ltr"></p>
+            <div class="grid grid-cols-3 gap-2">
+                <button onclick="cardsUndo()" class="btn-press h-12 rounded-xl bg-cardElevated border border-cardBorder text-gray-200 text-xs font-extrabold">شيل آخر ورقة</button>
+                <button onclick="closeModal('cardsModal')" class="btn-press h-12 rounded-xl bg-gray-800 text-gray-300 text-sm font-bold">إلغاء</button>
+                <button onclick="cardsDone()" class="btn-press h-12 rounded-xl bg-yellow-500 hover:bg-yellow-400 text-black text-sm font-black">تم</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- تصفير / لعبة جديدة -->
+    <div id="resetModal" role="dialog" aria-modal="true" class="modal fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-cardDark border border-cardBorder rounded-3xl w-full max-w-sm p-5 shadow-2xl">
+            <h3 class="text-lg font-black text-center text-white mb-1">بدء لعبة جديدة؟</h3>
+            <p id="resetNote" class="text-sm text-gray-300 text-center mb-4 leading-relaxed"></p>
+            <div class="space-y-2.5">
+                <button id="resetSaveBtn" onclick="confirmResetGame('save')" class="btn-press w-full h-12 rounded-xl bg-yellow-500 hover:bg-yellow-400 text-black font-black text-sm">حفظ النتيجة في السهرات، ثم لعبة جديدة</button>
+                <button id="resetKeepBtn" onclick="confirmResetGame(true)" class="btn-press w-full h-12 rounded-xl bg-cardElevated border border-yellow-500/40 text-yellow-300 font-extrabold text-sm">تصفير النقاط فقط (نفس الأسماء والعدد)</button>
+                <button id="resetFullBtn" onclick="confirmResetGame(false)" class="btn-press w-full h-12 rounded-xl bg-red-600/20 hover:bg-red-600/30 border border-red-500/30 text-red-300 font-bold text-xs">إعادة ضبط كاملة (4 لاعبين)</button>
+                <button onclick="closeModal('resetModal')" class="btn-press w-full h-12 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold text-sm">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- سؤال عام -->
+    <div id="askModal" role="alertdialog" aria-modal="true" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-cardDark border border-cardBorder rounded-3xl w-full max-w-sm p-5 shadow-2xl text-center">
+            <h3 id="askTitle" class="text-lg font-black text-white mb-1"></h3>
+            <p id="askMsg" class="text-sm text-gray-300 mb-4 leading-relaxed"></p>
+            <div id="askButtons" class="space-y-2"></div>
+        </div>
+    </div>
+
+    <!-- شاشة الفائز -->
+    <div id="winnerModal" role="dialog" aria-modal="true" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm">
+        <div id="confetti" class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true"></div>
+        <div class="relative bg-cardDark border-2 border-yellow-500/70 rounded-3xl w-full max-w-sm max-h-[94vh] overflow-y-auto p-5 shadow-2xl text-center gold-glow">
+            <div class="wolf w-20 h-20 mx-auto mb-2"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="46" stroke="url(#ringGold1)" stroke-width="2" stroke-dasharray="6 3" opacity="0.7"/>
+                            <!-- الأذنان وهيكل الرأس الهندسي -->
+                            <path d="M22 15L37 33L50 28L63 33L78 15L83 45L89 58L73 74L50 90L27 74L11 58L17 45L22 15Z" fill="url(#wolfFill1)" stroke="#fde047" stroke-width="2.6" stroke-linejoin="round"/>
+                            <!-- خطوط هندسية داخلية -->
+                            <path d="M25 23L34 35L21 42L25 23Z" fill="#0a0d12"/>
+                            <path d="M75 23L66 35L79 42L75 23Z" fill="#0a0d12"/>
+                            <path d="M50 28L40 56L50 74L60 56L50 28Z" fill="#141b24" stroke="#eab308" stroke-width="1.2"/>
+                            <!-- العيون الذهبية الحادة -->
+                            <polygon points="28,48 41,53 33,56" fill="#fde047"/>
+                            <polygon points="72,48 59,53 67,56" fill="#fde047"/>
+                            <!-- الأنف -->
+                            <polygon points="44,74 56,74 50,83" fill="#fde047"/>
+                            <defs>
+                                <linearGradient id="wolfFill1" x1="15" y1="15" x2="85" y2="90" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#eab308"/>
+                                    <stop offset="50%" stop-color="#854d0e"/>
+                                    <stop offset="100%" stop-color="#1f2937"/>
+                                </linearGradient>
+                                <linearGradient id="ringGold1" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#fde047"/>
+                                    <stop offset="100%" stop-color="#a16207"/>
+                                </linearGradient>
+                            </defs>
+                        </svg></div>
+            <p id="winnerLabel" class="text-sm font-bold text-gray-300"></p>
+            <h3 id="winnerNames" class="text-3xl font-black text-yellow-300 leading-tight my-1"></h3>
+            <p id="winnerReason" class="text-sm text-gray-300 mb-4"></p>
+            <div id="winnerRows" class="space-y-1.5 mb-4 text-right"></div>
+            <div class="space-y-2">
+                <button onclick="newGameFromWinner()" class="btn-press w-full h-12 rounded-xl bg-yellow-500 hover:bg-yellow-400 text-black font-black text-base">لعبة جديدة</button>
+                <div class="grid grid-cols-[minmax(0,1fr)_72px] gap-2"><a data-wa href="https://wa.me/" target="_blank" rel="noopener" class="wa-btn btn-press h-12 rounded-xl text-sm"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21l1.6-4.8A8.5 8.5 0 1112 20.5a8.6 8.6 0 01-4.2-1.1L3 21z"/></svg> إرسال بالواتساب</a><button onclick="copyWhatsAppSummary()" class="btn-press h-12 rounded-xl bg-cardElevated border border-cardBorder text-gray-200 text-sm font-extrabold">نسخ</button></div>
+                <button id="winnerContinue" onclick="continueGame()" class="btn-press w-full h-12 rounded-xl bg-gray-800 text-gray-300 font-bold text-sm">نكمّل اللعب</button>
+                <button id="winnerUndo" onclick="undoLast()" class="btn-press w-full h-12 rounded-xl bg-gray-800 text-gray-300 font-bold text-sm">↩ تراجع عن آخر خطوة</button>
+                <button onclick="closeModal('winnerModal')" class="w-full h-11 text-gray-400 font-bold text-sm">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- لعبة قديمة -->
+    <div id="nightModal" role="dialog" aria-modal="true" aria-labelledby="nightTitle" class="modal fixed inset-0 z-40 hidden items-end sm:items-center justify-center sm:p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-cardDark border border-cardBorder rounded-t-3xl sm:rounded-3xl w-full max-w-lg max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-3.5 border-b border-cardBorder flex items-start justify-between gap-2 bg-[#0e131a]">
+                <div class="min-w-0"><h3 id="nightTitle" class="text-lg font-black text-yellow-300"></h3><p id="nightInfo" class="text-xs text-gray-400"></p></div>
+                <button onclick="closeModal('nightModal')" aria-label="إغلاق" class="w-11 h-11 shrink-0 flex items-center justify-center rounded-xl bg-gray-800 text-gray-300">✕</button>
+            </div>
+            <div id="nightBody" class="p-3.5 overflow-y-auto space-y-3">
+                <div id="nightRows" class="space-y-1.5"></div>
+                <div id="nightRounds"></div>
+            </div>
+            <div class="p-3.5 border-t border-cardBorder bg-[#0e131a] grid grid-cols-[minmax(0,1fr)_72px] gap-2">
+                <a id="nightWa" href="https://wa.me/" target="_blank" rel="noopener" class="wa-btn btn-press h-12 rounded-xl text-sm"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21l1.6-4.8A8.5 8.5 0 1112 20.5a8.6 8.6 0 01-4.2-1.1L3 21z"/></svg> إرسال بالواتساب</a>
+                <button id="nightCopy" class="btn-press h-12 rounded-xl bg-cardElevated border border-cardBorder text-gray-200 text-sm font-extrabold">نسخ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- استرجاع نسخة -->
+    <div id="restoreModal" role="dialog" aria-modal="true" class="modal fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-cardDark border border-cardBorder rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-3">
+            <h3 class="text-base font-black text-white">استرجاع نسخة</h3>
+            <label class="btn-press flex items-center justify-center w-full h-12 rounded-xl border border-dashed border-yellow-500/50 text-yellow-300 font-extrabold text-sm cursor-pointer">📂 اختر ملف النسخة
+                <input id="restoreFile" type="file" accept=".json,application/json,text/plain" class="sr-only" onchange="restoreFromFile(this)">
+            </label>
+            <textarea id="restoreText" aria-label="نص النسخة" placeholder="أو الصق نص النسخة هنا" class="w-full h-28 p-3 rounded-xl bg-[#090c10] border border-cardBorder focus:border-yellow-400 focus:outline-none text-white text-base"></textarea>
+            <div class="flex gap-2">
+                <button onclick="restoreFromText()" class="btn-press flex-1 h-12 rounded-xl bg-yellow-500 hover:bg-yellow-400 text-black font-black text-sm">استرجاع</button>
+                <button onclick="closeModal('restoreModal')" class="btn-press px-4 h-12 rounded-xl bg-gray-800 text-gray-300 font-bold text-sm">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <textarea id="clipboardHelper" class="fixed -top-96 -left-96 opacity-0 pointer-events-none" readonly tabindex="-1" aria-hidden="true"></textarea>
+
+    <script>
+// ==========================================
+// 1. البيانات والحفظ
+// ==========================================
+const STORAGE_KEY = 'hand_aldeeb_calculator_v1';
+const NIGHTS_KEY = 'hand_aldeeb_nights_v1';
+const UNDO_KEY = 'hand_aldeeb_undo_v1';
+const UNDO_MAX = 12, NIGHTS_PAGE = 20;
+
+const DEFAULT_NAMES_POOL = ['لاعب 1', 'لاعب 2', 'لاعب 3', 'لاعب 4'];
+// الهند من 2 إلى 4 لاعبين. لعبة قديمة بدت بأكثر تبقى بنقاطها لين تنتهي (إلى 8)
+const MAX_PLAYERS = 4, OLD_MAX_PLAYERS = 8;
+const FINISHES = [
+    { pts: -30, label: 'نزول' },
+    { pts: -60, label: 'هند' },
+    { pts: -120, label: 'هند دبل' },
+    { pts: -200, label: 'ملوكي/لون' }
+];
+const TARGETS = [500, 800, 1000];
+const FINISH_PTS = FINISHES.map(f => f.pts);
+const CARDS = [['A', 11], ['2', 2], ['3', 3], ['4', 4], ['5', 5], ['6', 6], ['7', 7], ['8', 8], ['9', 9], ['10', 10], ['J', 10], ['Q', 10], ['K', 10], ['🃏', 15]];
+
+const $ = id => document.getElementById(id);
+const uid = prefix => prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const signed = n => n > 0 ? '+' + n : String(n);
+const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+const int = (v, d = 0) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.max(-99999, Math.min(99999, n)) : d; };
+const okId = v => typeof v === 'string' && /^[\w-]{1,60}$/.test(v);
+const okTime = v => { const n = Number(v); return Number.isFinite(n) && n > 0 && n < 8e15 ? n : Date.now(); };
+const cleanName = (v, d) => Array.from(String(v ?? '').trim()).slice(0, 40).join('').replace(/[\ud800-\udfff]/gu, '') || d;
+
+function createDefaultPlayers(count = 4) {
+    return Array.from({ length: count }, (_, i) => ({ id: 'p' + (i + 1), name: DEFAULT_NAMES_POOL[i], initialOffset: 0 }));
+}
+const defaultMults = () => ({ '-60': 2, '-120': 2, '-200': 2 });
+
+let state = freshState();
+let draft = emptyDraft();       // أرقام الجولة قبل الاعتماد
+let nights = [];                // السهرات المحفوظة
+let deletedNights = [];
+let undoStack = [];
+let savedAt = 0, hadSave = false, touched = false, storageOk = true;
+let currentTab = 'play';
+let setupDraftPlayers = [], setupMode = 'edit', setupRules = {}, newPlayerEntryMode = 'zero', setupDirty = false;
+let nightsShown = 20;
+let benchedNames = [];          // أسماء زادت عن الأربعة في لعبة جديدة
+let quickRenamePlayerId = null;
+let cardsFor = null, cardsStack = [];
+let moreOpen = {};              // لاعب مفتوحة عنده خانة «ورق»
+
+function freshState() {
+    return { gameId: uid('g_'), startedAt: Date.now(), lossLimit: 500, maxRounds: 0, hand: 'all', mults: defaultMults(), players: createDefaultPlayers(4), rounds: [], dealerId: 'p1', ended: null, keep: false };
+}
+function emptyDraft() { return { entries: {}, finisher: null, mult: 2, editingRoundId: null }; }
+
+// يقبل أي حفظ قديم أو نسخة احتياطية ويرجّعه نظيفاً، أو null
+function cleanGame(raw) {
+    if (!isObj(raw) || !Array.isArray(raw.players)) return null;
+    const seen = new Set();
+    const players = raw.players.filter(p => isObj(p) && okId(p.id) && !seen.has(p.id) && seen.add(p.id)).slice(0, OLD_MAX_PLAYERS)
+        .map((p, i) => ({ id: p.id, name: cleanName(p.name, `لاعب ${i + 1}`), initialOffset: int(p.initialOffset) }));
+    if (players.length < 2) return null;
+    const rounds = (Array.isArray(raw.rounds) ? raw.rounds : []).filter(r => isObj(r) && isObj(r.scores)).map(r => {
+        const scores = {};
+        for (const k in r.scores) if (okId(k)) scores[k] = int(r.scores[k]);
+        const out = { id: okId(r.id) ? r.id : uid('r_'), scores, timestamp: okTime(r.timestamp) };
+        const m = cleanMeta(r.meta);
+        if (m) out.meta = m;
+        return out;
+    });
+    const mults = defaultMults();
+    if (isObj(raw.mults)) for (const k in mults) if ([1, 2, 4].includes(raw.mults[k])) mults[k] = raw.mults[k];
+    const has = id => players.some(p => p.id === id);
+    return {
+        gameId: okId(raw.gameId) ? raw.gameId : uid('g_'),
+        startedAt: okTime(raw.startedAt),
+        lossLimit: raw.lossLimit === undefined ? 500 : Math.max(0, int(raw.lossLimit, 500)),
+        maxRounds: Math.max(0, Math.min(99, int(raw.maxRounds))),
+        hand: ['all', 'cards', 'off'].includes(raw.hand) ? raw.hand : 'all',
+        mults, players, rounds,
+        dealerId: has(raw.dealerId) ? raw.dealerId : players[0].id,
+        ended: isObj(raw.ended) && ['limit', 'rounds', 'manual'].includes(raw.ended.reason) ? { reason: raw.ended.reason, at: okTime(raw.ended.at) } : null,
+        keep: raw.keep === true
+    };
+}
+function cleanMeta(m) {
+    if (!isObj(m) || !okId(m.fid) || !FINISH_PTS.includes(m.pts)) return null;
+    const e = {};
+    if (isObj(m.e)) for (const k in m.e) if (okId(k)) { const c = cleanEntry(m.e[k]); if (c) e[k] = c; }
+    return { fid: m.fid, pts: m.pts, mult: [1, 2, 4].includes(m.mult) ? m.mult : 1, e };
+}
+function cleanEntry(x) {
+    if (!isObj(x) || !/^-?\d{1,5}$/.test(String(x.v))) return null;
+    return { v: String(x.v), k: x.k === 'cards' ? 'cards' : 'exact', ...(x.auto === true ? { auto: true } : {}) };
+}
+function cleanDraft(raw, game) {
+    const d = emptyDraft();
+    if (!isObj(raw)) return d;
+    const has = id => game.players.some(p => p.id === id);
+    if (isObj(raw.entries)) {
+        for (const k in raw.entries) { const c = cleanEntry(raw.entries[k]); if (c && has(k)) d.entries[k] = c; }
+        if (isObj(raw.finisher) && has(raw.finisher.id) && FINISH_PTS.includes(raw.finisher.pts)) d.finisher = { id: raw.finisher.id, pts: raw.finisher.pts };
+        if ([1, 2, 4].includes(raw.mult)) d.mult = raw.mult;
+    } else if (isObj(raw.inputs)) {
+        // مسودة من النسخة السابقة: الأرقام نهائية كما كتبت
+        const vals = {};
+        game.players.forEach(p => { const v = String(raw.inputs[p.id] ?? ''); if (/^-?\d{1,5}$/.test(v)) vals[p.id] = Number(v); });
+        fillDraftFromScores(d, vals);
+    }
+    if (game.rounds.some(r => r.id === raw.editingRoundId)) d.editingRoundId = raw.editingRoundId;
+    return d;
+}
+// أرقام نهائية بدون تفاصيل: إذا فيها رقم تخليص واحد فهو اللي خلّص، والباقي يبقى كما هو
+function fillDraftFromScores(d, scores) {
+    const ids = Object.keys(scores), fin = ids.filter(id => FINISH_PTS.includes(scores[id]));
+    if (fin.length === 1) d.finisher = { id: fin[0], pts: scores[fin[0]] };
+    ids.forEach(id => { if (!d.finisher || d.finisher.id !== id) d.entries[id] = { v: String(scores[id]), k: 'exact' }; });
+}
+function cleanNight(r) {
+    if (!isObj(r) || !okId(r.id) || !Array.isArray(r.rows)) return null;
+    const rows = r.rows.filter(isObj).slice(0, OLD_MAX_PLAYERS).map(x => ({ n: cleanName(x.n, 'لاعب'), t: int(x.t), f: Math.max(0, int(x.f)), h: Math.max(0, int(x.h)), p: int(x.p), o: x.o === true, d: int(x.d) }));
+    if (rows.length < 2) return null;
+    // السهرات القديمة ما فيها مراكز: الأقل نقاطاً أول
+    if (rows.some(x => x.p < 1 || x.p > rows.length) || !rows.some(x => x.p === 1)) {
+        rows.sort((a, b) => a.t - b.t);
+        rows.forEach((x, i) => { x.p = i && rows[i - 1].t === x.t ? rows[i - 1].p : i + 1; });
+    }
+    const log = Array.isArray(r.log) && r.log.length && r.log.every(a => Array.isArray(a) && a.length === rows.length) ? r.log.slice(0, 500).map(a => a.map(v => v === null ? null : int(v))) : null;
+    return { id: r.id, at: okTime(r.at), rounds: Math.max(0, int(r.rounds)), limit: Math.max(0, int(r.limit)), reason: ['limit', 'rounds', 'manual'].includes(r.reason) ? r.reason : 'manual', rows, ...(log ? { log } : {}), winners: rows.filter(x => x.p === 1).map(x => x.n) };
+}
+const cleanNights = list => {
+    const seen = new Set();
+    return (Array.isArray(list) ? list : []).map(cleanNight).filter(r => r && !seen.has(r.id) && seen.add(r.id)).sort((a, b) => b.at - a.at);
+};
+
+// لعبة ما بدت ما تزيد عن أربعة، والأسماء الزايدة تبقى للاختيار في نافذة اللاعبين
+function holdToMax() {
+    if (state.players.length <= MAX_PLAYERS || state.rounds.length || state.ended || hasEntries()) return;
+    benchedNames = state.players.slice(MAX_PLAYERS).map(p => p.name);
+    state.players = state.players.slice(0, MAX_PLAYERS);
+    if (!state.players.some(p => p.id === state.dealerId)) state.dealerId = state.players[0].id;
+}
+
+function readStore(key) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function writeStore(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } }
+
+function loadState(fallback) {
+    const raw = readStore(STORAGE_KEY) || fallback || null;
+    const game = cleanGame(raw);
+    if (game) { state = game; draft = cleanDraft(raw.draft, game); savedAt = Math.max(0, Number(raw.savedAt) || 0); hadSave = true; holdToMax(); }
+    const n = readStore(NIGHTS_KEY);
+    nights = cleanNights(n && n.list);
+    deletedNights = n && Array.isArray(n.deleted) ? n.deleted.filter(okId).slice(-500) : [];
+    const u = readStore(UNDO_KEY);
+    if (hadSave) settleOnLoad();
+    undoStack = Array.isArray(u) ? u.filter(x => isObj(x) && typeof x.label === 'string' && cleanGame(x.game)).slice(-UNDO_MAX) : [];
+}
+const gamePayload = () => ({ ...state, draft, savedAt });
+function saveState() {
+    touched = true;
+    savedAt = Date.now();
+    const ok = writeStore(STORAGE_KEY, gamePayload());
+    if (!ok && storageOk) showToast('المتصفح ما يسمح بالحفظ، لا تقفل الصفحة', 'warn');
+    storageOk = ok;
+    Cloud.pushGame();
+}
+// ما في حد لعدد السهرات. إذا امتلت ذاكرة المتصفح نقولها بدل ما تضيع بصمت
+function saveNights() { if (!writeStore(NIGHTS_KEY, { list: nights, deleted: deletedNights })) showToast('ما انحفظت السهرة على الجهاز. احفظ نسخة احتياطية من صفحة السهرات', 'warn'); }
+
+// ---------- التراجع ----------
+// كل خطوة تحفظ اللعبة قبلها، ومعها السهرة اللي ممكن تتغيّر
+function snapshot(label, nightId = state.gameId) {
+    undoStack.push({ label, game: JSON.parse(JSON.stringify(gamePayload())), nightId, night: nights.find(r => r.id === nightId) || null });
+    undoStack = undoStack.slice(-UNDO_MAX);
+    writeStore(UNDO_KEY, undoStack);
+}
+function undoLast() {
+    const u = undoStack.pop();
+    if (!u) { showToast('ما في شي نتراجع عنه', 'warn'); return; }
+    writeStore(UNDO_KEY, undoStack);
+    const game = cleanGame(u.game);
+    if (!game) return;
+    state = game;
+    draft = cleanDraft(u.game.draft, game);
+    if (u.label.startsWith('تعديل ج')) draft = emptyDraft();
+    if (u.night) putNight(cleanNight(u.night)); else if (okId(u.nightId)) dropNight(u.nightId);
+    closeAllModals();
+    saveState();
+    renderAll();
+    const back = u.label.startsWith('جولة') ? ' ورجعت أرقامها للخانات' : '';
+    showToast(`تراجعنا عن: ${u.label}${back}`, 'info');
+}
+
+// ==========================================
+// 2. الحسابات والترتيب (الأقل نقاطاً يتصدر)
+// ==========================================
+// الترتيب كله ينحسب من الجولات كل مرة، فالتراجع والتعديل والحذف يرجّعون اللاعب أو يخرّجونه صح.
+// اللي يوصل رقم اللعبة يخرج، ومجموعه يوقف، والباقين يكمّلون لين يبقى واحد.
+function standings(rounds = state.rounds) {
+    const limit = state.lossLimit, ps = state.players, tot = {}, out = {};
+    ps.forEach(p => { tot[p.id] = Number(p.initialOffset) || 0; if (limit > 0 && tot[p.id] >= limit) out[p.id] = -1; });
+    let counted = rounds.length;
+    for (let i = 0; i < rounds.length; i++) {
+        const on = ps.filter(p => !(p.id in out));
+        if (on.length < ps.length && on.length <= 1) { counted = i; break; }
+        on.forEach(p => { tot[p.id] += Number(rounds[i].scores[p.id]) || 0; });
+        if (limit > 0) on.forEach(p => { if (tot[p.id] >= limit) out[p.id] = i; });
+    }
+    const list = ps.map(p => ({ ...p, total: tot[p.id], out: p.id in out, outAt: p.id in out ? out[p.id] : Infinity }));
+    // اللي باقي أول، ثم آخر من خرج. اثنين في نفس الجولة: الأقل نقاط أعلى مركز. التعادل يحافظ على ترتيب الجلوس
+    list.sort((a, b) => (a.outAt === b.outAt ? 0 : a.outAt > b.outAt ? -1 : 1) || a.total - b.total);
+    list.forEach((x, i) => { const y = list[i - 1]; x.rank = y && y.outAt === x.outAt && y.total === x.total ? y.rank : i + 1; x.gapFromLeader = x.total - list[0].total; });
+    list.counted = counted;
+    return list;
+}
+const getRankedPlayers = () => standings();
+function calculateTotals() { const t = {}; standings().forEach(p => { t[p.id] = p.total; }); return t; }
+// أعلى مجموع بين اللي ما زالوا يلعبون
+function getHighestCurrentTotal() { const l = standings(), on = l.filter(p => !p.out); return Math.max(...(on.length ? on : l).map(p => p.total)); }
+const outIds = () => standings().filter(p => p.out).map(p => p.id);
+// اللي خرج قبل الجولة اللي تتسجل ما تنطلب منه نقاط
+function isSkipped(id) {
+    const i = state.rounds.findIndex(r => r.id === draft.editingRoundId), p = standings().find(x => x.id === id);
+    return p.out && p.outAt < (i < 0 ? state.rounds.length : i);
+}
+const isCounted = (list, id, i) => i < list.counted && list.find(p => p.id === id).outAt >= i;
+const PLACES = ['', 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن'];
+
+// المضاعفة في الجولة الحالية
+function roundMult() { return draft.finisher && draft.finisher.pts !== -30 && state.hand !== 'off' ? draft.mult : 1; }
+// قيمة الخسارة في هذي الجولة: 100 عادي و200 في الهند
+const lostValue = () => state.hand === 'all' ? 100 * roundMult() : 100;
+// ورق اليد يتضاعف مرة وحدة. رقم 200 أو أكثر نتيجة نهائية، مو ورق، فما يتضاعف مرة ثانية
+const applyMult = (n, k, m) => k === 'cards' && n > 0 && n < 200 ? n * m : n;
+function entryValue(id) {
+    if (draft.finisher && draft.finisher.id === id) return draft.finisher.pts;
+    const e = draft.entries[id];
+    if (!e || e.v === '' || !/^-?\d+$/.test(e.v)) return null;
+    const n = int(e.v);
+    return applyMult(n, e.k, roundMult());
+}
+const isMultiplied = id => { const e = draft.entries[id]; return !!e && applyMult(Number(e.v), e.k, roundMult()) !== Number(e.v); };
+
+// ==========================================
+// 3. الواجهة
+// ==========================================
+function renderAll() {
+    renderHeader();
+    renderWinnerCard();
+    renderLeaderboard();
+    renderRankStrip();
+    renderRoundEntryForm();
+    renderHistoryTable();
+    renderBottomBar();
+    if (currentTab === 'nights') renderNights();
+    updateShareLinks();
+    updateWake();
+}
+const roundsWord = n => n === 0 ? 'بدون جولات' : n === 1 ? 'جولة واحدة' : n === 2 ? 'جولتين' : n <= 10 ? `${n} جولات` : `${n} جولة`;
+
+function renderHeader() {
+    const n = state.rounds.length;
+    $('gameStatusSubtitle').textContent = state.ended ? `انتهت بعد ${roundsWord(n)}` : `الجولة ${n + 1}${state.maxRounds ? ' من ' + state.maxRounds : ''} • ${state.lossLimit ? 'اللعب على ' + state.lossLimit : 'لعب مفتوح'}`;
+    $('quickBarCount').textContent = state.players.length;
+    $('roundsCountBadge').textContent = roundsWord(n);
+    let d = state.players.find(p => p.id === state.dealerId) || state.players[0];
+    if (!state.ended && outIds().includes(d.id)) d = nextPlayer(d.id);
+    $('dealerName').textContent = d.name;
+    $('starterName').textContent = nextPlayer(d.id).name;
+    $('endGameBtn').disabled = !!state.ended;
+    $('endGameBtn').classList.toggle('opacity-40', !!state.ended);
+}
+function nextPlayer(id) {
+    const out = outIds(), ps = state.players, i = ps.findIndex(p => p.id === id);
+    for (let k = 1; k <= ps.length; k++) { const p = ps[(i + k) % ps.length]; if (!out.includes(p.id)) return p; }
+    return ps[(i + 1) % ps.length];
+}
+function nextDealer() { state.dealerId = nextPlayer(state.dealerId).id; saveState(); renderHeader(); }
+
+function renderBottomBar() {
+    const last = undoStack[undoStack.length - 1];
+    $('undoBtn').disabled = !last;
+    $('undoLabel').textContent = last ? last.label : '';
+    const idx = state.rounds.findIndex(r => r.id === draft.editingRoundId);
+    $('submitRoundBtnText').textContent = idx >= 0 ? `حفظ تعديل الجولة ${idx + 1}`
+        : state.ended ? 'لعبة جديدة'
+        : hasEntries() ? `اعتماد الجولة ${state.rounds.length + 1}` : `سجّل الجولة ${state.rounds.length + 1}`;
+    $('bottomBar').classList.toggle('hidden', currentTab !== 'play');
+}
+const hasEntries = () => !!draft.finisher || Object.values(draft.entries).some(e => e.v !== '');
+function primaryAction() {
+    if (draft.editingRoundId === null && state.ended) return openResetModal();
+    if (!hasEntries()) return scrollToEl('entrySection');
+    submitRound();
+}
+function scrollToEl(id) { const el = $(id); if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+function renderWinnerCard() {
+    const box = $('winnerCard');
+    if (!state.ended) { box.innerHTML = ''; return; }
+    const r = nightRecord();
+    box.innerHTML = `
+        <div class="rounded-2xl border-2 border-yellow-500/70 bg-yellow-500/10 p-4 text-center">
+            <p class="text-sm font-bold text-gray-300">${r.winners.length > 1 ? 'تعادل على الصدارة' : 'الفائز'}</p>
+            <p class="text-2xl font-black text-yellow-300 leading-tight">👑 ${r.winners.map(escapeHtml).join(' و ')}</p>
+            <div class="grid grid-cols-2 gap-2 mt-3">
+                <button onclick="openResetModal()" class="btn-press h-11 rounded-xl bg-yellow-500 text-black font-black text-sm">لعبة جديدة</button>
+                <button onclick="openWinner()" class="btn-press h-11 rounded-xl bg-cardElevated border border-cardBorder text-gray-200 font-bold text-sm">النتيجة والإرسال</button>
+            </div>
+        </div>`;
+}
+
+// شريط الترتيب تحت الترويسة: المتصدر أول ورقمه ظاهر وقت التسجيل
+let boardInView = true;
+const shortName = n => n.replace(/\s*\(.*?\)\s*/g, ' ').trim() || n;
+function renderRankStrip() {
+    const show = currentTab === 'play' && state.rounds.length > 0 && !boardInView, box = $('rankStrip');
+    box.classList.toggle('hidden', !show);
+    const list = getRankedPlayers();
+    box.style.gridTemplateColumns = `repeat(${Math.min(4, list.length)}, minmax(0, 1fr))`;
+    box.innerHTML = list.slice(0, 4).map(p => `<span class="rank-cell ${p.rank === 1 ? 'first' : ''}"><span class="block truncate text-xs font-bold">${p.rank === 1 ? '👑' : p.out ? '💀' : p.rank} ${escapeHtml(shortName(p.name))}</span><strong dir="ltr" class="block text-base font-black leading-tight ${isDanger(p) && p.rank > 1 ? 'text-red-400' : ''}">${signed(p.total)}</strong></span>`).join('');
+}
+function watchBoard() {
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(es => { boardInView = es[es.length - 1].isIntersecting; renderRankStrip(); }, { rootMargin: '-80px 0px 0px 0px' }).observe($('leaderboardGrid'));
+}
+
+const isDanger = p => state.lossLimit > 0 && !p.out && p.total >= state.lossLimit * .75;
+function renderLeaderboard() {
+    const n = state.rounds.length, limit = state.lossLimit, list = getRankedPlayers();
+    const before = {};
+    if (n > 1) standings(state.rounds.slice(0, -1)).forEach(p => { before[p.id] = p.rank; });
+    $('leaderboardGrid').innerHTML = list.map(p => {
+        const first = n > 0 && p.rank === 1, danger = isDanger(p);
+        const ratio = limit > 0 ? Math.max(0, Math.min(100, Math.round(p.total / limit * 100))) : 0;
+        const card = first ? 'bg-gradient-to-l from-yellow-500/20 via-cardDark to-cardDark border-yellow-500/60' : p.out ? 'bg-[#0d1117] border-gray-800' : danger ? 'bg-red-950/30 border-red-500/50' : 'bg-cardDark border-cardBorder';
+        const bar = p.out ? 'bg-gray-600' : danger ? 'bg-red-500' : ratio >= 50 ? 'bg-yellow-500' : 'bg-emerald-500';
+        const badge = p.out ? '<span class="px-2 py-0.5 rounded-full text-xs font-black bg-gray-800 text-gray-300 border border-gray-700">خرج 💀</span>'
+            : danger ? '<span class="px-2 py-0.5 rounded-full text-xs font-black bg-red-500/20 text-red-300 border border-red-500/40">قرّب ⚠️</span>' : '';
+        const color = danger ? 'text-red-400' : p.out ? 'text-gray-400' : p.total < 0 ? 'text-emerald-400' : first ? 'text-yellow-300' : 'text-white';
+        const d = before[p.id] ? before[p.id] - p.rank : 0;
+        const move = d > 0 ? `<span class="text-emerald-400 text-xs font-black shrink-0">▲ ${d}</span>` : d < 0 ? `<span class="text-red-400 text-xs font-black shrink-0">▼ ${-d}</span>` : '';
+        const info = p.out ? `المركز ${PLACES[p.rank]}${p.outAt >= 0 ? ` • خرج في الجولة ${p.outAt + 1}` : ''}` : [n ? (first ? 'المتصدر' : `الفرق عن الأول ${p.gapFromLeader}`) : '', limit > 0 ? `باقي ${limit - p.total} عن ${limit}` : 'لعب مفتوح'].filter(Boolean).join(' • ');
+        return `
+            <div class="rounded-2xl border p-3 ${card}">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-xl flex items-center justify-center font-black text-base shrink-0 ${first ? 'bg-yellow-500 text-black' : 'bg-[#0a0d12] text-gray-300 border border-cardBorder'}">${n ? p.rank : '•'}</div>
+                        <div class="min-w-0">
+                            <button type="button" onclick="openQuickRenameModal('${p.id}')" title="اضغط لتعديل الاسم" class="flex items-center gap-1.5 text-right max-w-full min-h-[32px]">
+                                ${first ? '<span class="shrink-0">👑</span>' : ''}<span class="font-extrabold text-base ${p.out ? 'text-gray-400' : 'text-white'} truncate">${escapeHtml(p.name)}</span>${badge ? `<span class="shrink-0">${badge}</span>` : ''}${move}
+                            </button>
+                            <p class="text-xs text-gray-400">${info}</p>
+                        </div>
+                    </div>
+                    <div dir="ltr" class="${first ? 'text-4xl' : 'text-2xl'} font-black tracking-tight shrink-0 ${color}">${signed(p.total)}</div>
+                </div>
+                ${limit > 0 ? `<div class="mt-2 w-full h-2 rounded-full bg-[#080b0f] overflow-hidden p-0.5 border border-gray-800"><div class="h-full rounded-full ${bar}" style="width:${p.total <= 0 ? 3 : ratio}%"></div></div>` : ''}
+            </div>`;
+    }).join('');
+}
+
+// ---------- خانات الجولة ----------
+function renderRoundEntryForm() {
+    const editing = draft.editingRoundId !== null;
+    $('entrySection').classList.toggle('hidden', !!state.ended && !editing);
+    $('cancelEditBtn').classList.toggle('hidden', !editing);
+    const idx = state.rounds.findIndex(r => r.id === draft.editingRoundId);
+    $('entrySectionTitle').innerHTML = editing ? `تعديل الجولة <span class="text-yellow-400">${idx + 1}</span>` : `الجولة <span class="text-yellow-400">${state.rounds.length + 1}</span>`;
+    $('entryHint').textContent = draft.finisher ? 'والباقين؟ خسر، أو «ورق» إذا نزّل وبيده ورق' : 'مين خلّص؟';
+    // الترتيب من الجولات المعتمدة بس، فما تتحرك البطاقات وقت الكتابة
+    $('roundInputsContainer').innerHTML = getRankedPlayers().map(entryCard).join('');
+    renderRestBar();
+}
+
+function renderRestBar() {
+    const f = draft.finisher, special = f && f.pts < -60 && state.hand !== 'off', m = roundMult();
+    const left = f ? state.players.filter(p => p.id !== f.id && !isSkipped(p.id) && entryValue(p.id) === null).length : 0;
+    $('restBar').innerHTML = `
+        ${special ? `<div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-sm font-extrabold text-white">${state.hand === 'all' ? 'نقاط الباقين' : 'ورق الباقين'}</span>
+            <span class="grid grid-cols-3 gap-1.5 w-44 shrink-0" dir="ltr">${[1, 2, 4].map(x => `<button type="button" id="mult_${x}" onclick="setMult(${x})" aria-pressed="${m === x}" class="chip ${m === x ? 'on' : ''}">×${x}</button>`).join('')}</span>
+        </div>` : ''}
+        <button type="button" id="restLostBtn" onclick="fillRestLost()" ${left ? '' : 'disabled'} class="btn-press w-full h-12 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 font-extrabold text-sm disabled:opacity-40">الباقي كلهم خسروا <span dir="ltr">+${lostValue()}</span></button>`;
+}
+
+const smallBtn = 'btn-press h-11 rounded-xl border font-extrabold text-sm flex flex-col items-center justify-center leading-tight';
+function entryCard(p) {
+    const name = escapeHtml(p.name), f = draft.finisher, mine = !!f && f.id === p.id, other = !!f && !mine;
+    const rank = state.rounds.length ? `<span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-sm font-black ${p.rank === 1 ? 'bg-yellow-500 text-black' : 'bg-[#0a0d12] border border-cardBorder text-gray-300'}">${p.rank}</span>` : '';
+    if (isSkipped(p.id)) return `<div id="card_${p.id}" class="rounded-2xl bg-[#0d1117] border border-gray-800 px-2.5 py-2 flex items-center gap-2 text-sm font-bold text-gray-400">${rank}<span class="min-w-0 truncate">${name}</span><span class="shrink-0">خرج 💀 <span dir="ltr">${p.total}</span></span></div>`;
+    const e = draft.entries[p.id], val = entryValue(p.id), exact = e && e.k === 'exact' ? Number(e.v) : null, open = !!moreOpen[p.id];
+    // الأزرار الأربعة الجاهزة: مكانها ثابت، والمختار يضوي، واللي ما يصير في هذي الجولة يخفت
+    const big = (pts, label, tone, on, dim, action) => `<button type="button" onclick="${action}" data-pts="${pts}" aria-pressed="${on}" class="big-btn btn-press ${tone} ${on ? 'on' : dim ? 'dim' : ''}"><span dir="ltr" class="text-xl font-black leading-none">${signed(pts)}</span><span class="text-xs font-bold mt-1">${label}</span></button>`;
+    const lost = lostValue(), handLost = Math.max(200, lost), known = !!f && state.hand !== 'off';
+    const row = big(-30, 'نزول', 'green', mine && f.pts === -30, other, `tapFinish('${p.id}', -30)`)
+        + big(-60, 'هند', 'green', mine && f.pts === -60, other, `tapFinish('${p.id}', -60)`)
+        + big(100, 'خسر', 'red', !mine && exact === 100, known && !mine && lost !== 100, `tapLost('${p.id}', 100)`)
+        + big(handLost, 'خسر هند', 'red', !mine && exact === handLost, known && !mine && lost !== handLost, `tapLost('${p.id}', ${handLost})`);
+    const inc = d => `<button type="button" onclick="addIncrementalScore('${p.id}', ${d})" class="${smallBtn} bg-gray-800/90 border-gray-700 ${d < 0 ? 'text-amber-300' : 'text-gray-200'}"><span dir="ltr">${signed(d)}</span></button>`;
+    const rare = x => `<button type="button" onclick="tapFinish('${p.id}', ${x.pts})" data-pts="${x.pts}" aria-pressed="${mine && f.pts === x.pts}" class="${smallBtn} bg-yellow-500/15 border-yellow-500/40 text-yellow-300 ${mine && f.pts === x.pts ? 'ring-2 ring-yellow-400' : other ? 'opacity-40' : ''}"><span dir="ltr" class="font-black">${x.pts}</span><span class="text-xs">${x.label}</span></button>`;
+    const more = `
+        <div id="more_${p.id}" class="${open ? '' : 'hidden'} mt-2 pt-2 border-t border-gray-800 space-y-1.5">
+            ${mine ? '' : `<div class="flex items-center gap-1.5">
+                <button type="button" onclick="openCards('${p.id}')" class="btn-press flex-1 h-11 rounded-xl bg-gray-800 border border-gray-700 text-gray-100 text-sm font-extrabold">🂡 عدّ ورق يده</button>
+                <button type="button" onclick="toggleSign('${p.id}')" title="عكس الإشارة" aria-label="عكس الإشارة" class="btn-press w-11 h-11 rounded-xl bg-gray-800 border border-gray-700 text-gray-200 font-black text-sm">±</button>
+                <input id="input_${p.id}" type="number" inputmode="numeric" dir="ltr" placeholder="رقم" aria-label="نقاط ${name}" value="${e ? escapeHtml(e.v) : ''}" oninput="handleManualInput('${p.id}', this.value)" class="w-24 h-11 px-2 rounded-xl bg-[#07090d] border border-gray-700 focus:border-yellow-400 focus:outline-none text-center font-black text-lg text-white">
+            </div>
+            <div class="grid grid-cols-6 gap-1">${inc(5)}${inc(10)}${inc(25)}${inc(50)}${inc(-5)}<button type="button" onclick="setExactScore('${p.id}', 0)" class="${smallBtn} bg-gray-900 border-gray-700 text-gray-300">0</button></div>`}
+            <div class="grid grid-cols-2 gap-1.5">${FINISHES.slice(2).map(rare).join('')}</div>
+        </div>`;
+    return `
+        <div id="card_${p.id}" class="rounded-2xl p-2.5 border ${mine ? 'bg-emerald-500/10 border-emerald-500/60' : 'bg-[#0e131a] border-cardBorder'}">
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2 min-w-0">${rank}
+                    <div class="min-w-0"><span class="block font-extrabold text-base text-white truncate leading-tight">${state.rounds.length && p.rank === 1 ? '👑 ' : ''}${name}</span><span class="text-xs text-gray-400">المجموع <strong dir="ltr" class="${isDanger(p) ? 'text-red-400' : 'text-gray-200'} inline-block">${p.total}</strong></span></div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-left leading-tight"><strong id="val_${p.id}" dir="ltr" class="block text-xl font-black ${valueColor(val)}">${valueText(val)}</strong><span id="calc_${p.id}" dir="ltr" class="block text-xs font-bold text-yellow-300">${calcText(p.id)}</span></span>
+                    <button type="button" onclick="toggleMore('${p.id}')" aria-expanded="${open}" aria-label="ورق ${name} وأرقام ثانية" class="btn-press h-11 px-2.5 rounded-xl bg-gray-800 border ${open ? 'border-yellow-500/60 text-yellow-300' : 'border-gray-700 text-gray-200'} text-xs font-extrabold">ورق ${open ? '▴' : '▾'}</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">${row}</div>
+            ${more}
+        </div>`;
+}
+const valueText = v => v === null ? '—' : signed(v);
+const valueColor = v => v === null ? 'text-gray-600' : v < 0 ? 'text-emerald-300' : v >= 100 ? 'text-red-300' : 'text-white';
+const calcText = id => isMultiplied(id) ? `${draft.entries[id].v} × ${roundMult()}` : '';
+function toggleMore(id) { moreOpen[id] = !moreOpen[id]; renderRoundEntryForm(); }
+
+function renderHistoryTable() {
+    const hasOffsets = state.players.some(p => p.initialOffset !== 0);
+    const empty = state.rounds.length === 0 && !hasOffsets;
+    $('historyEmptyState').classList.toggle('hidden', !empty);
+    $('historyTableWrapper').classList.toggle('hidden', empty);
+    if (empty) return;
+    $('historyTableHead').innerHTML = `<tr><th class="py-3 px-3 text-gray-400 whitespace-nowrap">#</th>${state.players.map(p => `<th class="py-3 px-3 font-extrabold text-white whitespace-nowrap">${escapeHtml(p.name)}</th>`).join('')}<th class="py-3 px-3 text-gray-400 text-center">تعديل</th></tr>`;
+    const list = standings();
+    let html = hasOffsets ? `<tr class="bg-amber-500/5 text-xs"><td class="py-2.5 px-3 font-bold text-amber-400 whitespace-nowrap">رصيد دخول</td>${state.players.map(p => `<td class="py-2.5 px-3 text-gray-400"><span dir="ltr">${signed(p.initialOffset)}</span></td>`).join('')}<td></td></tr>` : '';
+    html += state.rounds.map((r, i) => `
+        <tr class="${draft.editingRoundId === r.id ? 'bg-yellow-500/10' : ''}">
+            <td class="py-2 px-3 font-bold text-gray-400 whitespace-nowrap">ج ${i + 1}</td>
+            ${state.players.map(p => {
+                const v = r.scores[p.id];
+                if (v === undefined) return '<td class="py-2 px-3 text-gray-500">—</td>';
+                return `<td class="py-2 px-3 whitespace-nowrap"><span dir="ltr" class="inline-block ${isCounted(list, p.id, i) ? '' : 'opacity-30 line-through '}${v < 0 ? 'text-emerald-400 font-black' : v >= 100 ? 'text-red-400 font-bold' : 'text-gray-100 font-semibold'}">${signed(v)}</span></td>`;
+            }).join('')}
+            <td class="py-1.5 px-2 whitespace-nowrap text-center">
+                <button onclick="startEditRound('${r.id}')" title="تعديل الجولة" aria-label="تعديل الجولة ${i + 1}" class="btn-press w-11 h-11 rounded-lg bg-gray-800 text-gray-200">✏️</button>
+                <button onclick="deleteRound('${r.id}')" title="حذف الجولة" aria-label="حذف الجولة ${i + 1}" class="btn-press w-11 h-11 rounded-lg bg-gray-800 text-gray-200">🗑️</button>
+            </td>
+        </tr>`).join('');
+    $('historyTableBody').innerHTML = html;
+    const totals = calculateTotals();
+    $('historyTableFoot').innerHTML = `<tr><td class="py-3 px-3 text-yellow-400">المجموع</td>${state.players.map(p => { const t = totals[p.id]; return `<td class="py-3 px-3 text-base"><span dir="ltr" class="${t < 0 ? 'text-emerald-400' : list.find(x => x.id === p.id).out ? 'text-gray-400' : 'text-yellow-300'}">${signed(t)}</span></td>`; }).join('')}<td></td></tr>`;
+}
+
+// ==========================================
+// 4. إدخال النقاط واعتماد الجولات
+// ==========================================
+function draftChanged() { saveState(); renderRoundEntryForm(); renderBottomBar(); updateWake(); }
+
+// الخاسر تتبع قيمته نوع الجولة: 100 عادي و200 في الهند
+function refreshLost() { Object.values(draft.entries).forEach(e => { if (e.auto) e.v = String(lostValue()); }); }
+// ضغطة على −30 أو −60: واحد بس يخلّص. ضغطة ثانية على نفس الزر تلغيه
+function tapFinish(id, pts) {
+    const f = draft.finisher;
+    if (f && f.id !== id) { showToast(`${state.players.find(p => p.id === f.id).name} هو اللي خلّص. اضغط زره مرة ثانية عشان تغيّره`, 'warn'); return; }
+    if (f && f.pts === pts) clearFinisher(); else setFinisher(id, pts);
+}
+// 100 أو 200: إذا تحدد مين خلّص، نوع الجولة هو اللي يقرر القيمة
+function tapLost(id, value) {
+    const e = draft.entries[id], wasMine = !!draft.finisher && draft.finisher.id === id;
+    if (wasMine) draft.finisher = null;
+    if (e && e.k === 'exact' && Number(e.v) === value) { delete draft.entries[id]; refreshLost(); draftChanged(); return; }
+    if (state.hand === 'off') { draft.entries[id] = { v: String(value), k: 'exact' }; draftChanged(); return; }
+    const v = draft.finisher ? lostValue() : value;
+    draft.entries[id] = { v: String(v), k: 'exact', auto: true };
+    if (wasMine) refreshLost();
+    if (v !== value) showToast(roundMult() > 1 && state.hand === 'all' ? `جولة هند، فالخسارة +${v}` : `الخسارة في هذي الجولة +${v}`, 'info');
+    draftChanged();
+}
+function setFinisher(id, pts) {
+    delete draft.entries[id];
+    draft.finisher = { id, pts };
+    draft.mult = pts === -30 ? 1 : pts === -60 ? 2 : (state.mults[pts] || 2);
+    refreshLost();
+    draftChanged();
+}
+function clearFinisher() { draft.finisher = null; refreshLost(); draftChanged(); }
+function setMult(x) {
+    draft.mult = x;
+    state.mults[draft.finisher.pts] = x;
+    refreshLost();
+    draftChanged();
+}
+function fillRestLost() {
+    let n = 0;
+    state.players.forEach(p => {
+        if (p.id === draft.finisher.id || isSkipped(p.id) || entryValue(p.id) !== null) return;
+        draft.entries[p.id] = { v: String(lostValue()), k: 'exact', auto: true };
+        n++;
+    });
+    if (!n) showToast('كل الخانات معبّاة', 'info');
+    draftChanged();
+}
+
+function handleManualInput(id, raw) {
+    // حقل الرقم يرجّع فاضي إذا النص غير مكتمل مثل "-"
+    if (raw === '') delete draft.entries[id]; else draft.entries[id] = { v: String(int(raw)), k: 'cards' };
+    saveState();
+    const v = entryValue(id), el = $('val_' + id);
+    el.textContent = valueText(v);
+    el.className = 'block text-xl font-black ' + valueColor(v);
+    $('calc_' + id).textContent = calcText(id);
+    renderRestBar();
+    renderBottomBar();
+}
+function setExactScore(id, value) {
+    draft.entries[id] = { v: String(value), k: 'exact' };
+    draftChanged();
+}
+function addIncrementalScore(id, delta) {
+    const e = draft.entries[id];
+    const fresh = !e || e.v === '';
+    draft.entries[id] = { v: String(int((fresh ? 0 : Number(e.v)) + delta)), k: fresh ? 'cards' : e.k };
+    draftChanged();
+}
+function toggleSign(id) {
+    const e = draft.entries[id];
+    if (!e || !Number(e.v)) { showToast('اكتب الرقم أول', 'info'); return; }
+    e.v = String(-Number(e.v));
+    delete e.auto;
+    draftChanged();
+}
+function clearCurrentInputs() {
+    draft = { ...emptyDraft(), editingRoundId: draft.editingRoundId };
+    draftChanged();
+    showToast('تم تصفير خانات الإدخال', 'info');
+}
+
+// لاعب ما كان موجود في الجولة القديمة اللي تتعدّل
+function wasAbsent(id) {
+    const r = state.rounds.find(x => x.id === draft.editingRoundId);
+    return !!r && r.scores[id] === undefined && entryValue(id) === null;
+}
+function submitRound() {
+    if (!hasEntries()) { showToast('أدخل نقاط الجولة أولاً', 'warn'); return; }
+    const playing = state.players.filter(p => !isSkipped(p.id));
+    const missing = playing.filter(p => entryValue(p.id) === null && !wasAbsent(p.id));
+    const minus = playing.filter(p => (entryValue(p.id) ?? 0) < 0), noWinner = !minus.length;
+    if (missing.length || minus.length !== 1) {
+        const parts = [];
+        if (noWinner) parts.push('ما حددت مين خلّص.');
+        if (minus.length > 1) parts.push(`أكثر من لاعب بالسالب: ${minus.map(p => p.name).join('، ')}.`);
+        if (missing.length) parts.push(`بدون نقاط: ${missing.map(p => p.name).join('، ')}. تنحسب 0.`);
+        ask('نسجّل الجولة كذا؟', parts.join(' '), [['أرجع أكمّل', 'gold', null], ['سجّلها كذا', 'plain', commitRound]]);
+        return;
+    }
+    commitRound();
+}
+
+function commitRound() {
+    const editing = draft.editingRoundId, idx = state.rounds.findIndex(r => r.id === editing);
+    const scores = {};
+    moreOpen = {};
+    buzz([18, 40, 18]);
+    state.players.forEach(p => { if (!isSkipped(p.id) && !wasAbsent(p.id)) scores[p.id] = entryValue(p.id) ?? 0; });
+    let meta;
+    if (draft.finisher) {
+        const e = {};
+        for (const id in draft.entries) e[id] = { ...draft.entries[id] };
+        meta = { fid: draft.finisher.id, pts: draft.finisher.pts, mult: roundMult(), e };
+    }
+    const prevOut = outIds();
+    if (idx >= 0) {
+        snapshot(`تعديل ج${idx + 1}`);
+        const r = state.rounds[idx];
+        // لاعب خرج من الطاولة تبقى نقاطه في الجولة
+        r.scores = { ...r.scores, ...scores };
+        if (meta) r.meta = meta; else delete r.meta;
+        showToast(`تم تعديل الجولة ${idx + 1}`, 'success');
+    } else {
+        snapshot(`جولة ${state.rounds.length + 1}`);
+        state.rounds.push({ id: uid('r_'), scores, timestamp: Date.now(), ...(meta ? { meta } : {}) });
+        showToast(`تم اعتماد الجولة ${state.rounds.length} 🃏`, 'success');
+    }
+    draft = emptyDraft();
+    if (idx < 0) state.dealerId = nextPlayer(state.dealerId).id;
+    saveState();
+    renderAll();
+    evaluateEnd(prevOut);
+}
+
+function startEditRound(id) {
+    const round = state.rounds.find(r => r.id === id);
+    if (!round) return;
+    const d = emptyDraft(), here = x => state.players.some(p => p.id === x), scores = {};
+    state.players.forEach(p => { if (round.scores[p.id] !== undefined) scores[p.id] = round.scores[p.id]; });
+    const m = round.meta;
+    if (m && here(m.fid)) {
+        d.finisher = { id: m.fid, pts: m.pts };
+        d.mult = m.pts === -30 ? 1 : m.mult;
+        const usable = m.pts === -30 || state.hand !== 'off';
+        for (const pid in scores) {
+            if (pid === m.fid) continue;
+            const e = m.e[pid];
+            // ما نرجّع الورق الخام إلا إذا يعطي نفس النتيجة المسجلة
+            const same = usable && e && applyMult(Number(e.v), e.k, m.mult) === scores[pid];
+            d.entries[pid] = same ? { ...e } : { v: String(scores[pid]), k: 'exact' };
+        }
+    } else fillDraftFromScores(d, scores);
+    if (d.finisher && !m && d.finisher.pts !== -30) d.mult = d.finisher.pts === -60 ? 2 : state.mults[d.finisher.pts] || 2;
+    d.editingRoundId = id;
+    draft = d;
+    // اللي نتيجته من ورق يده تنفتح خانته
+    moreOpen = {};
+    for (const pid in d.entries) if (![100, 200, 400].includes(Number(d.entries[pid].v)) || d.entries[pid].k === 'cards') moreOpen[pid] = true;
+    saveState();
+    renderAll();
+    scrollToEl('entrySection');
+}
+function cancelEditRound() { draft = emptyDraft(); saveState(); renderAll(); }
+
+function deleteRound(id) {
+    const i = state.rounds.findIndex(r => r.id === id);
+    if (i < 0) return;
+    ask(`حذف الجولة ${i + 1}؟`, 'تقدر ترجّعها من زر «تراجع».', [['نعم، احذف', 'red', () => {
+        const prevOut = outIds();
+        snapshot(`حذف ج${i + 1}`);
+        state.rounds = state.rounds.filter(r => r.id !== id);
+        if (draft.editingRoundId === id) draft = emptyDraft();
+        saveState();
+        renderAll();
+        showToast('تم حذف الجولة', 'info');
+        evaluateEnd(prevOut);
+    }], ['إلغاء', 'plain', null]]);
+}
+
+// ---------- عدّاد الورق ----------
+function openCards(id) {
+    cardsFor = id;
+    cardsStack = [];
+    $('cardsName').textContent = state.players.find(p => p.id === id).name;
+    $('cardsGrid').innerHTML = CARDS.map(([l, v], i) => `<button type="button" onclick="cardsAdd(${i})" class="btn-press h-14 rounded-xl bg-gray-800 border border-gray-700 text-white font-black text-lg leading-tight" dir="ltr">${l}<span class="block text-xs text-gray-400 font-bold">${v}</span></button>`).join('');
+    renderCards();
+    openModal('cardsModal');
+}
+function renderCards() {
+    $('cardsSum').textContent = cardsStack.reduce((a, i) => a + CARDS[i][1], 0);
+    $('cardsList').textContent = cardsStack.map(i => CARDS[i][0]).join('  ');
+}
+function cardsAdd(i) { cardsStack.push(i); renderCards(); }
+function cardsUndo() { cardsStack.pop(); renderCards(); }
+function cardsDone() {
+    if (cardsStack.length) draft.entries[cardsFor] = { v: String(cardsStack.reduce((a, i) => a + CARDS[i][1], 0)), k: 'cards' };
+    closeModal('cardsModal');
+    draftChanged();
+}
+
+// ==========================================
+// 5. نهاية اللعبة والسهرات
+// ==========================================
+function autoEndReason() {
+    const out = outIds().length;
+    if (state.rounds.length && out > 0 && state.players.length - out <= 1) return 'limit';
+    if (state.maxRounds > 0 && state.rounds.length >= state.maxRounds && !state.keep) return 'rounds';
+    return null;
+}
+function evaluateEnd(prevOut) {
+    const auto = autoEndReason(), names = l => l.map(p => p.name).join(' و ');
+    if (state.ended) {
+        if (!state.rounds.length || (state.ended.reason !== 'manual' && !auto)) { state.ended = null; dropNight(state.gameId); showToast('رجعت اللعبة مفتوحة بعد التعديل', 'info'); }
+        else { if (auto) state.ended.reason = auto; putNight(nightRecord()); }
+        saveState();
+        renderAll();
+        return;
+    }
+    if (auto) return finishGame(auto);
+    const list = standings(), out = list.filter(p => p.out && !prevOut.includes(p.id)), back = list.filter(p => !p.out && prevOut.includes(p.id));
+    if (out.length) { buzz([40, 60, 40]); showToast(`${names(out)} وصل ${state.lossLimit} وخرج 💀 الباقين يكمّلون`, 'warn'); }
+    else if (back.length) showToast(`رجع ${names(back)} للعبة. إذا فاتته جولات، سجّلها من ✏️ في السجل`, 'info');
+}
+// لعبة محفوظة من نسخة قبل: إذا القاعدة تقول إنها انتهت، تنتهي وتنحفظ، والعكس
+function settleOnLoad() {
+    if (!state.rounds.length) return;
+    const auto = autoEndReason();
+    if (!state.ended && auto === 'limit') { state.ended = { reason: 'limit', at: state.rounds[state.rounds.length - 1].timestamp }; draft = emptyDraft(); putNight(nightRecord()); }
+    else if (state.ended && state.ended.reason === 'limit' && !auto) { state.ended = null; dropNight(state.gameId); }
+    // لعبة منتهية انحفظت قبل بالمجاميع بس، وجولاتها ما زالت موجودة
+    else if (state.ended) { const n = nights.find(r => r.id === state.gameId); if (n && !n.log) putNight(nightRecord()); }
+}
+function finishGame(reason) {
+    state.ended = { reason, at: Date.now() };
+    draft = emptyDraft();
+    putNight(nightRecord());
+    saveState();
+    renderAll();
+    openWinner();
+}
+function askEndGame() {
+    if (!state.rounds.length) { showToast('ما في جولات مسجلة', 'warn'); return; }
+    if (state.ended) return openWinner();
+    ask('ننهي اللعبة الحين؟', (hasEntries() ? 'في أرقام مكتوبة ما اعتمدتها، وما راح تنحسب. ' : '') + 'الأقل نقاطاً يفوز وتنحفظ النتيجة في السهرات.', [['أنهِ اللعبة', 'gold', () => { snapshot('إنهاء اللعبة'); finishGame('manual'); }], ['إلغاء', 'plain', null]]);
+}
+function continueGame() {
+    snapshot('إكمال اللعب');
+    state.ended = null;
+    state.keep = true;
+    dropNight(state.gameId);
+    closeModal('winnerModal');
+    saveState();
+    renderAll();
+    showToast('كمّلوا، والنهاية من زر «إنهاء اللعبة»', 'info');
+}
+// السهرة تنحفظ كاملة: المراكز والمجاميع والرقم وكل جولة
+function nightRecord() {
+    const list = standings();
+    const rows = list.map(p => {
+        const s = state.rounds.map((r, i) => isCounted(list, p.id, i) ? Number(r.scores[p.id]) || 0 : 0);
+        return { n: p.name, t: p.total, f: s.filter(v => v < 0).length, h: s.filter(v => v <= -60).length, p: p.rank, o: p.out, d: p.initialOffset };
+    });
+    const log = state.rounds.map((r, i) => list.map(p => r.scores[p.id] === undefined || !isCounted(list, p.id, i) ? null : r.scores[p.id]));
+    return cleanNight({ id: state.gameId, at: state.ended ? state.ended.at : Date.now(), rounds: state.rounds.length, limit: state.lossLimit, reason: state.ended ? state.ended.reason : 'manual', rows, log });
+}
+function putNight(rec) {
+    if (!rec) return;
+    nights = cleanNights([rec, ...nights.filter(r => r.id !== rec.id)]);
+    deletedNights = deletedNights.filter(id => id !== rec.id);
+    saveNights();
+    Cloud.putNight(rec);
+}
+function dropNight(id) {
+    if (!nights.some(r => r.id === id)) return;
+    nights = nights.filter(r => r.id !== id);
+    deletedNights = [...deletedNights, id].slice(-500);
+    saveNights();
+    Cloud.dropNight(id);
+}
+
+function openWinner() {
+    const r = nightRecord();
+    $('winnerLabel').textContent = r.winners.length > 1 ? 'تعادل على الصدارة' : 'بطل الهند الليلة';
+    $('winnerNames').textContent = r.winners.join(' و ');
+    $('winnerReason').textContent = reasonText(r);
+    $('winnerRows').innerHTML = placesHtml(r);
+    const limitEnd = r.reason === 'limit';
+    $('winnerContinue').classList.toggle('hidden', limitEnd);
+    $('winnerUndo').classList.toggle('hidden', !limitEnd);
+    const colors = ['#eab308', '#fde047', '#10b981', '#ffffff', '#ef4444'];
+    $('confetti').innerHTML = Array.from({ length: 48 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${colors[i % 5]};animation-duration:${2.4 + (i % 7) * .3}s;animation-delay:${(i % 9) * .12}s"></i>`).join('');
+    openModal('winnerModal');
+}
+const reasonText = r => `${r.reason === 'limit' ? (r.rows.filter(x => !x.o).length === 1 ? 'آخر من بقي' : 'الأقل نقاطاً بين آخر من خرج') : 'الأقل نقاطاً'} بعد ${roundsWord(r.rounds)}${r.limit ? ` • اللعب على ${r.limit}` : ''}`;
+const placesHtml = r => r.rows.map(x => `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl ${x.p === 1 ? 'bg-yellow-500/15 text-yellow-300' : 'bg-[#0a0d12] text-gray-200'} font-extrabold text-sm"><span class="truncate">${x.p === 1 ? '👑' : x.p} ${escapeHtml(x.n)}${x.o ? ' 💀' : ''}</span><span dir="ltr">${signed(x.t)}</span></div>`).join('');
+function newGameFromWinner() { closeModal('winnerModal'); startNewGame(true); }
+
+function playerStats() {
+    const s = {};
+    nights.forEach(r => {
+        const seen = new Set();
+        r.rows.forEach(x => {
+            const o = s[x.n] = s[x.n] || { n: x.n, played: 0, wins: 0, hands: 0 };
+            if (!seen.has(x.n)) { seen.add(x.n); o.played++; if (r.winners.includes(x.n)) o.wins++; }
+            o.hands += x.h;
+        });
+    });
+    return Object.values(s).sort((a, b) => b.wins - a.wins || b.wins / b.played - a.wins / a.played || b.hands - a.hands);
+}
+const fmtDate = ms => { try { return new Date(ms).toLocaleString('ar-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
+const winsWord = n => n === 1 ? 'فوز واحد' : n === 2 ? 'فوزين' : `${n} مرات`;
+
+function renderNights() {
+    const st = playerStats(), box = $('nightsContent');
+    if (!nights.length) {
+        box.innerHTML = `<section class="bg-cardDark/90 border border-dashed border-gray-700 rounded-3xl p-8 text-center"><div class="text-4xl mb-2">🏆</div><p class="text-base font-black text-white">ما في سهرات محفوظة</p><p class="text-sm text-gray-400 mt-1">أول ما تنتهي لعبة، تنحفظ نتيجتها هنا بالتاريخ والفائز.</p></section>`;
+    } else {
+        box.innerHTML = `
+            <section class="bg-cardDark/90 border border-cardBorder rounded-3xl p-3.5 sm:p-5">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <h2 class="text-base sm:text-lg font-black text-white">🏆 الأبطال</h2>
+                    <span class="flex gap-1.5"><a href="${waLink(championsText())}" target="_blank" rel="noopener" class="wa-btn btn-press h-11 px-3 rounded-xl text-xs">واتساب</a><button onclick="copyChampions()" class="btn-press h-11 px-3 rounded-xl bg-cardElevated border border-cardBorder text-gray-200 text-xs font-extrabold">نسخ</button></span>
+                </div>
+                <table class="w-full text-sm">
+                    <thead class="text-xs text-gray-400"><tr><th class="py-2 text-right">اللاعب</th><th class="py-2 px-2">فاز</th><th class="py-2 px-2">لعب</th><th class="py-2 px-2">هند</th></tr></thead>
+                    <tbody class="divide-y divide-gray-800/70">${st.map((o, i) => `<tr class="text-center font-extrabold ${i === 0 && o.wins ? 'text-yellow-300' : 'text-gray-200'}"><td class="py-2.5 text-right">${i === 0 && o.wins ? '👑 ' : ''}${escapeHtml(o.n)}</td><td class="px-2 text-base">${o.wins}</td><td class="px-2">${o.played}</td><td class="px-2">${o.hands}</td></tr>`).join('')}</tbody>
+                </table>
+            </section>
+            <section class="space-y-2.5">
+                <h2 class="text-base sm:text-lg font-black text-white px-1">📜 السهرات السابقة</h2>
+                ${nights.slice(0, nightsShown).map(r => `
+                    <div class="bg-cardDark border border-cardBorder rounded-2xl p-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0"><p class="font-black text-base text-yellow-300">👑 ${r.winners.map(escapeHtml).join(' و ')}</p><p class="text-xs text-gray-400">${escapeHtml(fmtDate(r.at))} • ${roundsWord(r.rounds)}${r.limit ? ` • على ${r.limit}` : ''}</p></div>
+                            <button onclick="deleteNight('${r.id}')" aria-label="حذف السهرة" class="btn-press w-11 h-11 shrink-0 rounded-lg bg-gray-800">🗑️</button>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 mt-2">${r.rows.map(x => `<span class="px-2.5 py-1 rounded-full bg-[#0a0d12] border border-cardBorder text-xs font-bold text-gray-200">${x.p}. ${escapeHtml(x.n)} <b dir="ltr" class="inline-block">${signed(x.t)}</b></span>`).join('')}</div>
+                        <div class="grid grid-cols-2 gap-2 mt-2.5">
+                            <button onclick="openNight('${r.id}')" class="btn-press h-11 rounded-xl bg-cardElevated border border-yellow-500/40 text-yellow-300 text-sm font-extrabold">افتح اللعبة</button>
+                            <a href="${waLink(nightText(r))}" target="_blank" rel="noopener" class="wa-btn btn-press h-11 rounded-xl text-sm">واتساب</a>
+                        </div>
+                    </div>`).join('')}
+                ${nights.length > nightsShown ? `<button onclick="nightsShown += NIGHTS_PAGE; renderNights()" class="btn-press w-full h-12 rounded-xl bg-cardElevated border border-cardBorder text-gray-200 text-sm font-extrabold">اعرض الأقدم (${nights.length - nightsShown})</button>` : ''}
+            </section>`;
+    }
+    $('storageNote').textContent = Cloud.db ? 'السهرات محفوظة على هذا الجهاز، ومعها نسخة مع الصفحة في حسابك ترجع لو مسحت المتصفح.' : 'السهرات محفوظة على هذا الجهاز بس، وتضيع لو مسحت بيانات المتصفح أو غيّرت الجوال. احفظ نسخة وانقلها.';
+    $('backupFileBtn').disabled = !canSaveFile();
+    $('backupFileBtn').classList.toggle('opacity-40', !canSaveFile());
+}
+function openNight(id) {
+    const r = nights.find(x => x.id === id);
+    if (!r) return;
+    $('nightTitle').textContent = `👑 ${r.winners.join(' و ')}`;
+    $('nightInfo').textContent = `${fmtDate(r.at)} • ${reasonText(r)}`;
+    $('nightRows').innerHTML = placesHtml(r);
+    const th = r.rows.map(x => `<th class="py-2 px-1.5 font-extrabold text-white"><span class="block truncate max-w-[72px] mx-auto">${escapeHtml(shortName(x.n))}</span></th>`).join('');
+    const cell = v => v === null ? '<td class="py-2 text-gray-600">—</td>' : `<td class="py-2"><span dir="ltr" class="font-bold ${v < 0 ? 'text-emerald-400' : v >= 100 ? 'text-red-400' : 'text-gray-100'}">${signed(v)}</span></td>`;
+    $('nightRounds').innerHTML = r.log
+        ? `<div class="overflow-x-auto rounded-2xl border border-cardBorder"><table class="w-full text-sm text-center"><thead class="bg-[#0d1117] text-xs"><tr><th class="py-2 px-2 text-gray-400">ج</th>${th}</tr></thead><tbody class="divide-y divide-gray-800/70">${r.rows.some(x => x.d) ? `<tr><td class="py-2 text-xs text-amber-400">دخول</td>${r.rows.map(x => cell(x.d)).join('')}</tr>` : ''}${r.log.map((a, i) => `<tr><td class="py-2 text-gray-400 font-bold">${i + 1}</td>${a.map(cell).join('')}</tr>`).join('')}</tbody><tfoot class="bg-[#0d1117]"><tr><td class="py-2 text-yellow-400 font-black">Σ</td>${r.rows.map(x => `<td class="py-2"><span dir="ltr" class="font-black text-yellow-300">${signed(x.t)}</span></td>`).join('')}</tr></tfoot></table></div>`
+        : '<p class="text-sm text-gray-400 text-center py-3">هذي اللعبة انحفظت بالمجاميع بس، وجولاتها ما انحفظت.</p>';
+    $('nightWa').href = waLink(nightText(r));
+    $('nightCopy').onclick = () => copyText(nightText(r), 'تم نسخ النتيجة 📋');
+    openModal('nightModal');
+    $('nightBody').scrollTop = 0;
+}
+function deleteNight(id) {
+    const r = nights.find(x => x.id === id);
+    if (!r) return;
+    ask('حذف هذه السهرة؟', `فوز ${r.winners.join(' و ')} ينحذف من السجل. تقدر ترجّعها من زر «تراجع» في صفحة اللعب.`, [['نعم، احذف', 'red', () => { snapshot('حذف سهرة', id); dropNight(id); renderAll(); showToast('تم حذف السهرة', 'info'); }], ['إلغاء', 'plain', null]]);
+}
+
+// ==========================================
+// 6. لعبة جديدة واللاعبين والقواعد
+// ==========================================
+function openResetModal() {
+    const n = state.rounds.length;
+    $('resetSaveBtn').classList.toggle('hidden', !n || !!state.ended);
+    const unsaved = n > 0 && !state.ended;
+    $('resetNote').textContent = unsaved ? `في لعبة ما انتهت، وفيها ${roundsWord(n)}. تحفظها في السهرات أو لا؟` : state.ended ? 'اللعبة اللي انتهت محفوظة في السهرات.' : 'زر «تراجع» يرجّع اللعبة لو صفّرتها بالغلط.';
+    $('resetKeepBtn').textContent = state.ended ? 'لعبة جديدة (نفس الأسماء والعدد)' : (unsaved ? 'بدون حفظ: ' : '') + 'تصفير النقاط (نفس الأسماء والعدد)';
+    $('resetFullBtn').textContent = (unsaved ? 'بدون حفظ: ' : '') + 'إعادة ضبط كاملة (4 لاعبين)';
+    openModal('resetModal');
+}
+function confirmResetGame(mode) {
+    closeModal('resetModal');
+    if (mode === false) {
+        snapshot('إعادة ضبط');
+        const mults = state.mults;
+        state = { ...freshState(), mults };
+        draft = emptyDraft();
+        saveState();
+        renderAll();
+        showToast('رجعت الحاسبة للوضع الأساسي', 'success');
+        return openSetupModal('new');
+    }
+    if (mode === 'save') {
+        snapshot('لعبة جديدة');
+        archiveUnfinished();
+        return startNewGame(false);
+    }
+    startNewGame(true);
+}
+function startNewGame(withSnapshot) {
+    if (withSnapshot) snapshot('لعبة جديدة');
+    state = { ...state, gameId: uid('g_'), startedAt: Date.now(), rounds: [], ended: null, keep: false, players: state.players.map(p => ({ ...p, initialOffset: 0 })) };
+    draft = emptyDraft();
+    benchedNames = [];
+    holdToMax();
+    saveState();
+    showTab('play');
+    openSetupModal('new');
+}
+
+function openSetupModal(mode = 'edit') {
+    setupMode = mode;
+    setupDirty = false;
+    setupDraftPlayers = state.players.map(p => ({ ...p, isNew: false }));
+    setupRules = { maxRounds: state.maxRounds, hand: state.hand };
+    newPlayerEntryMode = 'zero';
+    $('lossLimitInput').value = state.lossLimit;
+    renderSetupModalContent();
+    $('moreRules').open = !TARGETS.includes(state.lossLimit) || state.maxRounds > 0;
+    openModal('setupModal');
+    $('setupBody').scrollTop = 0;
+}
+function closeSetupModal() { closeModal('setupModal'); }
+
+function generateNewDraftPlayer(name) {
+    const used = setupDraftPlayers.map(p => p.name.trim());
+    let k = 1;
+    while (used.includes(`لاعب ${k}`)) k++;
+    const free = DEFAULT_NAMES_POOL.find(n => !used.includes(n)) || `لاعب ${k}`;
+    return { id: uid('p_'), name: name || free, initialOffset: 0, isNew: true };
+}
+function setupChanged() { setupDirty = true; renderSetupModalContent(); }
+function setDraftPlayerCount(n) {
+    if (n < 2 || n > MAX_PLAYERS) return;
+    while (setupDraftPlayers.length < n) setupDraftPlayers.push(generateNewDraftPlayer());
+    setupDraftPlayers = setupDraftPlayers.slice(0, n);
+    setupChanged();
+}
+function addPlayerInSetup(name) {
+    if (setupDraftPlayers.length >= MAX_PLAYERS) { showToast(name ? 'الطاولة 4 كحد أقصى، شيل لاعب أول' : 'الهند 4 لاعبين كحد أقصى', 'warn'); return; }
+    setupDraftPlayers.push(generateNewDraftPlayer(name));
+    setupChanged();
+}
+function removeSpecificDraftPlayer(i) {
+    if (setupDraftPlayers.length <= 2) { showToast('يجب وجود لاعبين اثنين على الأقل', 'warn'); return; }
+    setupDraftPlayers.splice(i, 1);
+    setupChanged();
+}
+function removeLastPlayerInSetup() { removeSpecificDraftPlayer(setupDraftPlayers.length - 1); }
+function moveDraftPlayer(i) {
+    if (i < 1) return;
+    [setupDraftPlayers[i - 1], setupDraftPlayers[i]] = [setupDraftPlayers[i], setupDraftPlayers[i - 1]];
+    setupChanged();
+}
+function updateSetupPlayerName(i, val) { if (setupDraftPlayers[i]) { setupDraftPlayers[i].name = val; setupDirty = true; } }
+function restoreDefaultFourNames() {
+    setDraftPlayerCount(4);
+    setupDraftPlayers.forEach((p, i) => { p.name = DEFAULT_NAMES_POOL[i]; });
+    setupChanged();
+}
+function knownNames() {
+    const here = setupDraftPlayers.map(p => p.name.trim()), out = [];
+    [...benchedNames, ...nights.flatMap(r => r.rows.map(x => x.n)), ...DEFAULT_NAMES_POOL].forEach(n => { if (!here.includes(n) && !out.includes(n) && !/^لاعب \d+$/.test(n)) out.push(n); });
+    return out.slice(0, 12);
+}
+function addKnownName(i) { const n = knownNames()[i]; if (n) addPlayerInSetup(n); }
+function selectNewPlayerMode(mode) { newPlayerEntryMode = mode; setupDirty = true; renderSetupModalContent(); }
+
+function renderSetupModalContent() {
+    const count = setupDraftPlayers.length, isNew = setupMode === 'new';
+    $('setupTitle').textContent = isNew ? '🃏 لعبة جديدة: مين يلعب؟' : '👥 اللاعبين والقواعد';
+    $('setupSaveBtn').textContent = isNew ? 'ابدأ اللعب' : 'حفظ';
+    $('draftCountLabel').textContent = `${count} لاعبين`;
+    document.querySelectorAll('.count-btn').forEach(b => b.classList.toggle('on', Number(b.dataset.count) === count));
+
+    const midGame = state.rounds.length > 0 && setupDraftPlayers.some(p => p.isNew);
+    $('midGameNewPlayerBox').classList.toggle('hidden', !midGame);
+    if (midGame) {
+        $('highestScorePreview').textContent = `يدخل بـ ${Math.max(0, getHighestCurrentTotal())}`;
+        ['zero', 'highest', 'reset'].forEach(m => { $('modeBtn_' + m).className = 'chip' + (newPlayerEntryMode === m ? ' on' : ''); });
+    }
+    $('setupPlayersList').innerHTML = setupDraftPlayers.map((p, i) => `
+        <div class="flex items-center gap-1.5">
+            <span class="w-6 text-center text-sm font-black text-yellow-400 shrink-0">${i + 1}</span>
+            <input id="setupName_${i}" type="text" maxlength="24" value="${escapeHtml(p.name)}" aria-label="اسم اللاعب ${i + 1}" placeholder="اسم اللاعب ${i + 1}" onfocus="this.select()" oninput="updateSetupPlayerName(${i}, this.value)" class="flex-1 min-w-0 px-3 h-11 rounded-xl bg-[#090c10] border ${p.isNew ? 'border-emerald-500/50' : 'border-cardBorder'} text-white text-base font-bold focus:outline-none focus:border-yellow-400">
+            <button type="button" onclick="moveDraftPlayer(${i})" aria-label="ارفع ${escapeHtml(p.name)}" ${i ? '' : 'disabled'} class="btn-press w-11 h-11 shrink-0 rounded-xl bg-gray-800 border border-gray-700 text-gray-200 disabled:opacity-30">↑</button>
+            <button type="button" onclick="removeSpecificDraftPlayer(${i})" aria-label="حذف ${escapeHtml(p.name)}" ${count > 2 ? '' : 'disabled'} class="btn-press w-11 h-11 shrink-0 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 disabled:opacity-30">✕</button>
+        </div>`).join('');
+    $('knownNames').innerHTML = knownNames().map((n, i) => `<button type="button" onclick="addKnownName(${i})" class="chip">+ ${escapeHtml(n)}</button>`).join('');
+    const note = isNew && benchedNames.length ? `الهند 4 كحد أقصى، فدخل أول أربعة. لتبديل لاعب احذفه واختر من الأسماء تحت.`
+        : count > MAX_PLAYERS ? `هذي اللعبة بدت بـ ${count} لاعبين وتقدر تكمّلها. اللعبة الجاية 4 كحد أقصى.` : '';
+    $('playersNote').textContent = note;
+    $('playersNote').classList.toggle('hidden', !note);
+    $('addPlayerBtn').disabled = count >= MAX_PLAYERS;
+    renderRuleChips();
+    renderPrefs();
+}
+function renderRuleChips() {
+    const limit = Number($('lossLimitInput').value) || 0;
+    const chips = (list, cur, fn) => list.map(([v, l]) => `<button type="button" onclick="${fn}(${typeof v === 'string' ? `'${v}'` : v})" aria-pressed="${cur === v}" class="chip ${cur === v ? 'on' : ''}">${l}</button>`).join('');
+    $('limitChips').innerHTML = TARGETS.map(v => `<button type="button" onclick="setLimitPreset(${v})" aria-pressed="${limit === v}" class="target-btn btn-press ${limit === v ? 'on' : ''}" dir="ltr">${v}</button>`).join('');
+    $('openGameBtn').classList.toggle('on', limit === 0);
+    $('targetNote').textContent = limit ? `اللي يوصل ${limit} يخرج ويصير الأخير، والباقين يكمّلون لين يبقى واحد وهو الفائز.` : `بدون رقم خروج: الأقل نقاطاً يفوز ${setupRules.maxRounds ? `بعد ${roundsWord(setupRules.maxRounds)}` : 'لما تنهون اللعبة'}.`;
+    $('roundsChips').innerHTML = chips([[0, 'مفتوح'], [5, '5'], [7, '7'], [9, '9']], setupRules.maxRounds, 'setMaxRounds');
+    $('handChips').innerHTML = chips([['all', 'الخاسر +200، وورق الباقين ×2'], ['cards', 'الخاسر +100، وورق الباقين ×2'], ['off', 'بدون مضاعفة، أكتبها بنفسي']], setupRules.hand, 'setHandMode');
+}
+function setLimitPreset(v) { $('lossLimitInput').value = v; setupDirty = true; renderRuleChips(); }
+function setMaxRounds(v) { setupRules.maxRounds = v; setupDirty = true; renderRuleChips(); }
+function setHandMode(v) { setupRules.hand = v; setupDirty = true; renderRuleChips(); }
+function applyJawakerPreset() { setupRules = { maxRounds: 5, hand: 'all' }; setLimitPreset(0); showToast('قواعد جواكر: 5 جولات والأقل يفوز', 'info'); }
+
+// لعبة ما انتهت وبتنمسح: تنحفظ في السهرات قبلها
+function archiveUnfinished() {
+    if (!state.rounds.length || state.ended) return;
+    state.ended = { reason: 'manual', at: Date.now() };
+    putNight(nightRecord());
+}
+function saveSetupChanges() {
+    const names = setupDraftPlayers.map((p, i) => cleanName(p.name, `لاعب ${i + 1}`));
+    if (setupMode === 'new' && names.length > MAX_PLAYERS) { showToast('الهند 4 لاعبين كحد أقصى', 'warn'); return; }
+    const dup = names.find((n, i) => names.indexOf(n) !== i);
+    if (dup) { showToast(`الاسم «${dup}» مكرر، ميّز بينهم`, 'warn'); return; }
+    const rawLimit = Number($('lossLimitInput').value);
+    const midGame = state.rounds.length > 0 && setupDraftPlayers.some(p => p.isNew);
+    const reset = midGame && newPlayerEntryMode === 'reset';
+    const highest = Math.max(0, getHighestCurrentTotal());
+    const prevOut = outIds();
+    if (setupMode !== 'new') snapshot(reset ? 'لعبة جديدة' : 'تعديل الإعدادات');
+    if (reset) archiveUnfinished();
+
+    state.lossLimit = Number.isFinite(rawLimit) && rawLimit >= 0 ? int(rawLimit) : 500;
+    state.maxRounds = setupRules.maxRounds;
+    state.hand = setupRules.hand;
+    state.players = setupDraftPlayers.map((p, i) => ({
+        id: p.id, name: names[i],
+        initialOffset: reset ? 0 : p.isNew && state.rounds.length ? (newPlayerEntryMode === 'highest' ? highest : 0) : p.initialOffset
+    }));
+    if (reset) { state.rounds = []; state.gameId = uid('g_'); state.startedAt = Date.now(); state.ended = null; state.keep = false; draft = emptyDraft(); }
+    const has = id => state.players.some(p => p.id === id);
+    for (const id in draft.entries) if (!has(id)) delete draft.entries[id];
+    if (draft.finisher && (!has(draft.finisher.id) || isSkipped(draft.finisher.id))) draft.finisher = null;
+    for (const id in draft.entries) if (isSkipped(id)) delete draft.entries[id];
+    if (!has(state.dealerId) || (setupMode === 'new' && setupDirty)) state.dealerId = state.players[0].id;
+    saveState();
+    closeSetupModal();
+    renderAll();
+    showToast(setupMode === 'new' ? 'بالتوفيق للجميع 🃏' : 'تم الحفظ', 'success');
+    if (setupMode !== 'new' && state.rounds.length) evaluateEnd(prevOut);
+}
+
+function openQuickRenameModal(id) {
+    const p = state.players.find(x => x.id === id);
+    if (!p) return;
+    quickRenamePlayerId = id;
+    const input = $('quickRenameInput');
+    input.value = p.name;
+    openModal('quickRenameModal');
+    setTimeout(() => { input.focus(); input.select(); }, 60);
+}
+function saveQuickRename() {
+    const p = state.players.find(x => x.id === quickRenamePlayerId), name = cleanName($('quickRenameInput').value, '');
+    if (!p) return;
+    if (!name) { showToast('اكتب اسم اللاعب', 'warn'); return; }
+    if (state.players.some(x => x !== p && x.name === name)) { showToast('الاسم موجود على الطاولة', 'warn'); return; }
+    p.name = name;
+    if (state.ended) putNight(nightRecord());
+    saveState();
+    renderAll();
+    closeModal('quickRenameModal');
+    showToast(`تم تغيير الاسم إلى ${name}`, 'success');
+}
+
+// ==========================================
+// 7. الواتساب والنسخة الاحتياطية
+// ==========================================
+// نص قصير مرتب بالمراكز. علامة LRM قبل الرقم عشان السالب ما ينقلب في الواتساب
+const num = n => '\u200e' + signed(n);
+function resultText(r, ended, date) {
+    const medals = { 1: '👑', 2: '🥈', 3: '🥉' };
+    return ['🐺 *نتيجة الهند | حاسبة الديب*', ...(date ? [`📅 ${fmtDate(r.at)}`] : []),
+        ...(r.rounds ? [`${ended ? '🏆 الفائز' : '⏳ المتصدر الحين'}: *${r.winners.join(' و ')}*`] : []), '',
+        ...r.rows.map(x => `${medals[x.p] || '▫️'} ${x.p}. *${x.n}:* ${num(x.t)}${x.o ? ' (خرج 💀)' : ''}`), '',
+        `🃏 ${roundsWord(r.rounds)} • ${r.limit ? 'اللعب على ' + r.limit : 'لعب مفتوح'}`].join('\n');
+}
+const summaryText = () => resultText(nightRecord(), !!state.ended, false);
+const nightText = r => resultText(r, true, true);
+const championsText = () => ['🐺 *أبطال الهند | حاسبة الديب*', '', ...playerStats().map((o, i) => `${i === 0 && o.wins ? '👑' : '▫️'} *${o.n}:* فاز ${o.wins} من ${o.played}${o.hands ? ` • هند ${o.hands}` : ''}`), '', `📜 السهرات: ${nights.length}`].join('\n');
+// رابط واتساب الرسمي بدون رقم: يفتح الواتساب والنص مكتوب، والمستخدم يختار لمين ويرسل بنفسه
+const waLink = text => 'https://wa.me/?text=' + encodeURIComponent(text);
+function updateShareLinks() { const href = waLink(summaryText()); document.querySelectorAll('[data-wa]').forEach(a => { a.href = href; }); }
+function copyWhatsAppSummary() { copyText(summaryText(), 'تم نسخ النتيجة، الصقها في الواتساب 📋'); }
+function copyChampions() { copyText(championsText(), 'تم نسخ الأبطال، الصقها في الواتساب 📋'); }
+function copyText(text, okMsg) {
+    const done = () => showToast(okMsg, 'success');
+    const fallback = () => {
+        const h = $('clipboardHelper');
+        h.value = text; h.select(); h.setSelectionRange(0, text.length);
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        if (ok) done(); else showToast('تعذر النسخ، حاول مرة ثانية', 'warn');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+
+let downloads = null;
+const IN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
+const canSaveFile = () => !IN_CLAUDE || !!downloads;
+const backupText = () => JSON.stringify({ app: 'hand-aldeeb', v: 1, at: Date.now(), game: gamePayload(), nights });
+async function saveBackupFile() {
+    const d = new Date(), filename = `hand-aldeeb-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
+    try {
+        if (IN_CLAUDE) await downloads.save({ filename, data: backupText() });
+        else {
+            const url = URL.createObjectURL(new Blob([backupText()], { type: 'application/json' })), a = document.createElement('a');
+            a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+        }
+        showToast('تم تجهيز ملف النسخة', 'success');
+    } catch (e) { showToast('ما انحفظ الملف، جرّب «نسخ كنص»', 'warn'); }
+}
+function copyBackup() { copyText(backupText(), 'تم نسخ النسخة، الصقها في رسالة لنفسك'); }
+function openRestoreModal() { $('restoreText').value = ''; $('restoreFile').value = ''; openModal('restoreModal'); }
+function restoreFromFile(input) { const f = input.files && input.files[0]; if (f) f.text().then(restoreBackup, () => showToast('تعذر قراءة الملف', 'warn')); }
+function restoreFromText() { const t = $('restoreText').value.trim(); if (t) restoreBackup(t); else showToast('الصق نص النسخة أولاً', 'warn'); }
+function restoreBackup(text) {
+    let d = null;
+    try { d = JSON.parse(text); } catch (e) { d = null; }
+    const game = isObj(d) && d.app === 'hand-aldeeb' ? cleanGame(d.game) : null;
+    if (!game) { showToast('هذي مو نسخة من حاسبة الهند', 'warn'); return; }
+    const list = cleanNights(d.nights);
+    const merge = () => { list.forEach(r => { if (!nights.some(x => x.id === r.id)) putNight(r); }); };
+    const finish = msg => { closeModal('restoreModal'); saveState(); renderAll(); showToast(msg, 'success'); };
+    ask('استرجاع النسخة؟', `فيها ${list.length} سهرة، ولعبة فيها ${roundsWord(game.rounds.length)} (${game.players.map(p => p.name).join('، ')}). السهرات تنضاف على الموجود، ولعبتكم الحالية تنحفظ معها.`, [
+        ['السهرات واللعبة', 'gold', () => { snapshot('استرجاع نسخة'); archiveUnfinished(); merge(); state = game; draft = cleanDraft(d.game.draft, game); holdToMax(); settleOnLoad(); finish('رجعت النسخة'); }],
+        ['السهرات بس', 'plain', () => { merge(); finish('انضافت السهرات'); }],
+        ['إلغاء', 'plain', null]]);
+}
+
+// ---------- نسخة ثانية في حساب صاحب الصفحة (داخل Claude فقط) ----------
+const Cloud = {
+    db: null, timer: null, busy: false, again: false,
+    async init() {
+        if (!IN_CLAUDE) return;
+        window.claude.use('downloads').then(d => { downloads = d; if (currentTab === 'nights') renderNights(); }, () => {});
+        let db = null;
+        try { db = await window.claude.use('db'); } catch (e) { db = null; }
+        if (!db) return;
+        try {
+            const [live, hist] = await Promise.all([db.doc('live/game').get(), db.collection('nights').orderBy('at', 'desc').limit(1000).get()]);
+            this.db = db;
+            const known = new Set();
+            hist.docs.forEach(s => {
+                const r = cleanNight({ ...s.data(), id: s.id });
+                if (!r) return;
+                known.add(r.id);
+                if (deletedNights.includes(r.id)) this.dropNight(r.id);
+                else if (!nights.some(x => x.id === r.id)) nights.push(r);
+            });
+            nights = cleanNights(nights);
+            saveNights();
+            nights.forEach(r => { if (!known.has(r.id)) this.putNight(r); });
+            // جهاز جديد: نرجّع آخر لعبة إذا المستخدم ما بدأ شي
+            const raw = live.exists ? live.data() : null, game = raw && !hadSave && !touched && !setupDirty ? cleanGame(raw) : null;
+            if (game) { state = game; draft = cleanDraft(raw.draft, game); savedAt = Number(raw.savedAt) || 0; holdToMax(); settleOnLoad(); closeAllModals(); writeStore(STORAGE_KEY, gamePayload()); }
+            else if ((hadSave || touched) && savedAt > ((raw && Number(raw.savedAt)) || 0)) this.pushGame();
+            renderAll();
+        } catch (e) { this.db = null; }
+    },
+    pushGame() { if (!this.db) return; clearTimeout(this.timer); this.timer = setTimeout(() => this.flush(), 900); },
+    async flush() {
+        if (this.busy) { this.again = true; return; }
+        this.busy = true;
+        try { await this.db.doc('live/game').set(JSON.parse(JSON.stringify(gamePayload()))); } catch (e) { /* محفوظة على الجهاز */ }
+        this.busy = false;
+        if (this.again) { this.again = false; this.pushGame(); }
+    },
+    putNight(r) { if (this.db) this.db.doc('nights/' + r.id).set(JSON.parse(JSON.stringify(r))).catch(() => {}); },
+    dropNight(id) { if (this.db) this.db.doc('nights/' + id).delete().catch(() => {}); }
+};
+
+// ---------- الشاشة تبقى شغالة، والاهتزاز ----------
+// كلها اختيارية: إذا الجهاز أو الصفحة رفضها، الحاسبة تكمل عادي
+const PREFS_KEY = 'hand_aldeeb_prefs_v1', AWAKE_MS = 30 * 60 * 1000;
+let prefs = { awake: true, buzz: true }, wakeLock = null, wakeBusy = false, wakeBlocked = false, lastTap = Date.now();
+function loadPrefs() { const p = readStore(PREFS_KEY); if (isObj(p)) prefs = { awake: p.awake !== false, buzz: p.buzz !== false }; }
+function buzz(pattern) { if (prefs.buzz) try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) { /* لا يهم */ } }
+const gameOn = () => !state.ended && (state.rounds.length > 0 || hasEntries());
+// تبقى شغالة وقت اللعب بس، وتوقف إذا مرّت نص ساعة بدون ضغطة
+async function updateWake() {
+    const want = prefs.awake && gameOn() && currentTab === 'play' && document.visibilityState === 'visible' && Date.now() - lastTap < AWAKE_MS;
+    if (!want) { if (wakeLock) { const w = wakeLock; wakeLock = null; try { await w.release(); } catch (e) { /* لا يهم */ } } return; }
+    if (wakeLock || wakeBusy || wakeBlocked || !navigator.wakeLock) return;
+    wakeBusy = true;
+    try {
+        const w = await navigator.wakeLock.request('screen');
+        wakeLock = w;
+        w.addEventListener('release', () => { if (wakeLock === w) wakeLock = null; });
+    } catch (e) { if (document.visibilityState === 'visible') wakeBlocked = true; }
+    wakeBusy = false;
+}
+function togglePref(k) { prefs[k] = !prefs[k]; writeStore(PREFS_KEY, prefs); renderPrefs(); updateWake(); if (k === 'buzz') buzz(18); }
+function renderPrefs() {
+    for (const k of ['awake', 'buzz']) { const b = $('pref_' + k); b.classList.toggle('on', prefs[k]); b.setAttribute('aria-pressed', prefs[k]); }
+    const no = [];
+    if (!navigator.wakeLock || wakeBlocked) no.push('إبقاء الشاشة شغالة');
+    if (!navigator.vibrate) no.push('الاهتزاز');
+    $('prefsNote').textContent = no.length ? `ما يشتغل هنا: ${no.join(' و')}. باقي الحاسبة ما يتأثر.` : '';
+}
+
+// ==========================================
+// 8. النوافذ والإشعارات والتشغيل
+// ==========================================
+let modalStack = [];
+function openModal(id) {
+    const m = $(id);
+    m.classList.remove('hidden'); m.classList.add('flex');
+    modalStack = [...modalStack.filter(x => x !== id), id];
+    document.body.classList.add('modal-open');
+}
+function closeModal(id) {
+    const m = $(id);
+    m.classList.add('hidden'); m.classList.remove('flex');
+    modalStack = modalStack.filter(x => x !== id);
+    if (!modalStack.length) document.body.classList.remove('modal-open');
+}
+function closeAllModals() { [...modalStack].forEach(closeModal); }
+let askActions = [];
+function ask(title, msg, buttons) {
+    $('askTitle').textContent = title;
+    $('askMsg').textContent = msg;
+    askActions = buttons.map(b => b[2]);
+    const cls = { gold: 'bg-yellow-500 hover:bg-yellow-400 text-black font-black', red: 'bg-red-600 hover:bg-red-500 text-white font-extrabold', plain: 'bg-gray-800 hover:bg-gray-700 text-gray-200 font-bold' };
+    $('askButtons').innerHTML = buttons.map(([label, kind], i) => `<button type="button" onclick="answerAsk(${i})" class="btn-press w-full h-12 rounded-xl text-sm ${cls[kind]}">${escapeHtml(label)}</button>`).join('');
+    openModal('askModal');
+}
+function answerAsk(i) { const fn = askActions[i]; closeModal('askModal'); if (fn) fn(); }
+
+function showTab(tab) {
+    currentTab = tab;
+    ['play', 'nights', 'rules'].forEach(t => {
+        $('view_' + t).classList.toggle('hidden', t !== tab);
+        $('tab_' + t).classList.toggle('on', t === tab);
+        $('tab_' + t).setAttribute('aria-current', t === tab ? 'page' : 'false');
+    });
+    renderAll();
+    try { window.scrollTo(0, 0); } catch (e) { /* لا يهم */ }
+}
+
+let toastTimer = null;
+function showToast(message, type = 'success') {
+    const kinds = { warn: ['⚠️', 'bg-amber-950/95 border-amber-500/50 text-amber-200'], info: ['ℹ️', 'bg-slate-900/95 border-slate-600 text-slate-100'], success: ['✅', 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200'] };
+    const [icon, cls] = kinds[type];
+    $('toastMsg').textContent = message;
+    $('toastIcon').textContent = icon;
+    $('toastInner').className = 'px-5 py-3 rounded-2xl shadow-2xl border flex items-center gap-2.5 text-sm font-bold backdrop-blur-md ' + cls;
+    const t = $('toast');
+    t.classList.remove('opacity-0', '-translate-y-4');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add('opacity-0', '-translate-y-4'), 2600);
+}
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c])); }
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalStack.length) closeModal(modalStack[modalStack.length - 1]); });
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m && m.id !== 'winnerModal' && m.id !== 'askModal' && m.id !== 'setupModal') closeModal(m.id); }));
+
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('button')) buzz(12); }, true);
+document.addEventListener('pointerdown', () => { const idle = Date.now() - lastTap > AWAKE_MS; lastTap = Date.now(); if (idle) updateWake(); }, true);
+document.addEventListener('visibilitychange', updateWake);
+setInterval(updateWake, 60 * 1000);
+
+function start(prev) {
+    prev = prev || {};
+    loadPrefs();
+    loadState(prev.game);
+    showTab(['play', 'nights', 'rules'].includes(prev.tab) ? prev.tab : 'play');
+    if (prev.setup && Array.isArray(prev.setup.players)) {
+        openSetupModal(prev.setup.mode === 'new' ? 'new' : 'edit');
+        setupDraftPlayers = prev.setup.players;
+        setupRules = prev.setup.rules;
+        newPlayerEntryMode = prev.setup.entry;
+        setupDirty = true;
+        $('lossLimitInput').value = prev.setup.limit;
+        renderSetupModalContent();
+    } else if (!hadSave) openSetupModal('new');
+    watchBoard();
+    Cloud.init();
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ game: gamePayload(), tab: currentTab, setup: modalStack.includes('setupModal') ? { mode: setupMode, players: setupDraftPlayers, rules: setupRules, entry: newPlayerEntryMode, limit: $('lossLimitInput').value } : null }));
+if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+
+    </script>
+    <script>
+// يشتغل في نسخة التطبيق بس: العمل بدون نت وزر التثبيت
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    if (document.getElementById('installBtn')) return;
+    const b = document.createElement('button');
+    b.id = 'installBtn';
+    b.className = 'btn-press w-full h-12 mb-4 rounded-xl bg-yellow-500 text-black font-black text-sm';
+    b.textContent = 'ثبّت الحاسبة على جوالك';
+    b.onclick = () => { b.remove(); e.prompt(); };
+    document.querySelector('main').prepend(b);
+});
+addEventListener('appinstalled', () => { const b = document.getElementById('installBtn'); if (b) b.remove(); });
+
+    </script>
+</body>
+</html>
